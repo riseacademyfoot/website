@@ -1081,21 +1081,10 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .packs-foot{margin:14px 0 0;font-size:12.5px;color:rgba(255,255,255,.6)}
 
 
-/* 3. Shop — productgrid: zwarte tegels met dunne roze rand, zoals in de shop zelf */
+/* 3. Shop — zelfde opbouw als de twee andere kaders: flyer over de volle breedte */
 .banner-shop{background:#000;border:1px solid rgba(243,140,170,.55)}
-.banner-shop .shop-top{display:block;padding:2px 0 8px}
-.banner-shop .b-eyebrow{color:var(--pink);margin:0}
-.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}
-.shop-tile{aspect-ratio:1/1.25;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:7px}
-.shop-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:auto 0 5px;color:#fff}
-.banner-shop .b-title em{display:inline;font-style:normal;color:var(--pink)}
-.shop-line{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78);margin:0 0 12px}
-.shop-small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:-6px 0 12px}
-.shop-cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
-.shop-from{display:flex;align-items:baseline;gap:6px;margin:0}
-.shop-from small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.shop-from b{font-size:26px;font-weight:800;color:var(--pink);line-height:1}
+.banner-shop .b-eyebrow{color:var(--pink)}
+.banner-shop .b-flyer{display:block;width:100%;height:auto;margin:2px 0 14px;border-radius:8px;box-shadow:0 0 0 1px rgba(243,140,170,.45),0 10px 30px rgba(0,0,0,.6)}
 .banner-shop .b-cta{background:var(--pink);color:#000;margin-top:0}
 @media (max-width:980px){
   .banners{grid-template-columns:1fr}

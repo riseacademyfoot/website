@@ -957,19 +957,8 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .pack b{display:block;font-size:18px;font-weight:800;color:var(--pink)}
 .packs-foot{margin:14px 0 0;font-size:12.5px;color:rgba(255,255,255,.6)}
 .banner-shop{background:#000;border:1px solid rgba(243,140,170,.55)}
-.banner-shop .shop-top{display:block;padding:2px 0 8px}
-.banner-shop .b-eyebrow{color:var(--pink);margin:0}
-.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}
-.shop-tile{aspect-ratio:1/1.25;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:7px}
-.shop-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:auto 0 5px;color:#fff}
-.banner-shop .b-title em{display:inline;font-style:normal;color:var(--pink)}
-.shop-line{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78);margin:0 0 12px}
-.shop-small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:-6px 0 12px}
-.shop-cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
-.shop-from{display:flex;align-items:baseline;gap:6px;margin:0}
-.shop-from small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.shop-from b{font-size:26px;font-weight:800;color:var(--pink);line-height:1}
+.banner-shop .b-eyebrow{color:var(--pink)}
+.banner-shop .b-flyer{display:block;width:100%;height:auto;margin:2px 0 14px;border-radius:8px;box-shadow:0 0 0 1px rgba(243,140,170,.45),0 10px 30px rgba(0,0,0,.6)}
 .banner-shop .b-cta{background:var(--pink);color:#000;margin-top:0}
 @media (max-width:980px){
   .banners{grid-template-columns:1fr}
@@ -1105,21 +1094,16 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
           </span>
         </div>
 
-        <!-- SHOP (rechts, zwart) -->
+        <!-- SHOP (rechts) -->
         <a class="banner banner-shop" href="my-rise.html" aria-label="Rise shop">
-          <span class="shop-top"><span class="b-eyebrow">Rise Shop</span></span>
-          <span class="shop-grid">
-            <span class="shop-tile"><img src="assets/images/shop-jas.webp" width="235" height="300" loading="lazy" alt="MEYBA Youth Shift Padded Jacket"></span>
-            <span class="shop-tile"><img src="assets/images/shop-jersey.webp" width="227" height="300" loading="lazy" alt="MEYBA Alpha Herencia Jersey"></span>
-            <span class="shop-tile"><img src="assets/images/shop-sweater.webp" width="216" height="300" loading="lazy" alt="MEYBA Youth Motion Half Zip Sweat"></span>
-            <span class="shop-tile"><img src="assets/images/shop-snood.webp" width="252" height="300" loading="lazy" alt="MEYBA Training Snood"></span>
-            <span class="shop-tile"><img src="assets/images/shop-gloves.webp" width="225" height="300" loading="lazy" alt="MEYBA Training Gloves"></span>
-            <span class="shop-tile"><img src="assets/images/shop-broek.webp" width="107" height="300" loading="lazy" alt="MEYBA Youth Motion Players Pant"></span>
+          <span class="b-eyebrow">Rise Shop &middot; Kerst &amp; Nieuwjaar</span>
+          <picture>
+            <source type="image/avif" srcset="assets/images/shop-flyer-360.avif 360w, assets/images/shop-flyer-660.avif 660w, assets/images/shop-flyer-1080.avif 1080w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px">
+            <img class="b-flyer" src="assets/images/shop-flyer-660.jpg" srcset="assets/images/shop-flyer-360.jpg 360w, assets/images/shop-flyer-660.jpg 660w, assets/images/shop-flyer-1080.jpg 1080w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px" width="1080" height="1580" loading="lazy" decoding="async" alt="Flyer Rise Shop: ideetje voor onder de kerstboom, kerst- en nieuwjaarsshopping in Rise-stijl. Winterjas, T-shirt, half-zip sweater, snood, handschoenen en trainingsbroek van Meyba. Vanaf 15 euro.">
+          </picture>
+          <span class="b-ctas">
+            <span class="b-cta">Shop nu &rarr;</span>
           </span>
-          <span class="b-title">Ideetje voor onder de kerstboom<em>.</em></span>
-          <span class="shop-line">Kerst- en nieuwjaarsshopping in Rise-stijl</span>
-          <span class="shop-small">Democratische prijzen</span>
-          <span class="shop-cta-row"><span class="b-cta">Shop nu &rarr;</span><span class="shop-from"><small>Vanaf</small><b>&euro;15</b></span></span>
         </a>
 
       </div>
