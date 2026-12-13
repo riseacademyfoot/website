@@ -303,8 +303,6 @@ td{color:rgba(255,255,255,.85)}
 .summary-card .row:first-child{border-top:none}
 .summary-card .row dt{color:var(--grey);text-transform:uppercase;letter-spacing:.04em;font-size:11px}
 .summary-card .row dd{margin:0;text-align:right;color:rgba(255,255,255,.9)}
-.cal-dot.dot-game1ai{background:var(--gold)}
-.day-detail .session-card .sc-badge.badge-game1ai{border-color:var(--gold);color:var(--gold)}
 .info-strip{
   display:flex;
   flex-wrap:wrap;
@@ -434,135 +432,35 @@ td{color:rgba(255,255,255,.85)}
 .cal-filter .cal-swatch{width:11px;height:11px;flex:none;border-radius:3px}
 .cal-filter[data-active="true"]{border-color:var(--pink);color:var(--pink)}
 .cal-filter[data-active="false"]{opacity:.35}
-.cal-months{
-  display:grid;
-  gap:22px;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+.cal-list{margin:0}
+.cal-mh{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:24px 0 10px}
+.cal-list .cal-mh:first-child{margin-top:0}
+.cal-list .session-cards{margin:0}
+.session-card .sc-go{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);white-space:nowrap}
+.session-card .sc-go:hover{text-decoration:underline}
+.session-card .sc-go.is-done{color:var(--grey)}
+.session-card.is-past{opacity:.45}
+.cal-row .sc-loc{min-width:150px;text-align:right}
+.cal-row .sc-badge{flex:none}
+.cal-none{color:var(--grey);font-size:13px;margin:0}
+.cal-pastrow{margin:18px 0 0}
+.cal-pastbtn{
+  border:1px solid var(--line);background:transparent;color:var(--grey);
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 16px;border-radius:30px;cursor:pointer;
 }
-.cal-month{
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:16px;
+.cal-pastbtn:hover{border-color:var(--pink);color:var(--pink)}
+.session-card .sc-badge.badge-talent{border-color:#fff;color:#fff}
+.session-card .sc-badge.badge-idp{border-color:var(--pink-deep);color:var(--pink-deep)}
+.session-card .sc-badge.badge-holiday{border-color:var(--grey);color:var(--grey)}
+.session-card .sc-badge.badge-game1ai{border-color:var(--gold);color:var(--gold)}
+@media (max-width:760px){
+  .session-card{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}
+  .session-card .sc-date{min-width:0;flex:1 1 100%}
+  .session-card .sc-time{flex:0 0 auto}
+  .session-card .sc-loc{min-width:0;text-align:left;white-space:normal}
+  .session-card .sc-go{margin-left:auto}
 }
-.cal-month h4{
-  margin:0 0 12px;
-  color:var(--pink);
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  text-align:center;
-}
-.cal-grid{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:4px;
-  text-align:center;
-}
-.cal-grid .cal-dow{
-  font-size:9px;
-  color:var(--grey);
-  letter-spacing:.04em;
-  padding-bottom:4px;
-}
-.cal-grid .cal-day{
-  position:relative;
-  aspect-ratio:1/1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:11px;
-  color:rgba(255,255,255,.55);
-  border-radius:6px;
-  transition:background-color .15s;
-}
-.cal-grid .cal-day.empty{visibility:hidden}
-.cal-grid .cal-day.has-session{
-  color:#fff;
-  font-weight:700;
-  cursor:pointer;
-}
-.cal-grid .cal-day.has-session:hover{background:rgba(255,255,255,.1)}
-.cal-grid .cal-day.is-selected{
-  background:rgba(255,255,255,.05);
-  box-shadow:0 0 0 2px var(--pink) inset;
-}
-.cal-grid .cal-day .cal-dots{
-  position:absolute;
-  bottom:3px;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  gap:3px;
-}
-.cal-dot{width:7px;height:7px;border-radius:2px}
-.cal-dot.dot-talent{background:#fff}
-.cal-dot.dot-idp{background:var(--pink-deep)}
-.cal-dot.dot-holiday{background:var(--grey)}
-.cal-dot.hidden-type{display:none}
-.cal-legend{
-  display:flex;
-  flex-wrap:wrap;
-  gap:16px;
-  margin:22px 0 0;
-  font-size:11px;
-  color:var(--grey);
-  text-transform:uppercase;
-  letter-spacing:.04em;
-}
-.cal-legend span{display:inline-flex;align-items:center;gap:6px}
-.day-detail-backdrop{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.75);
-  z-index:200;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-}
-.day-detail-backdrop.is-open{display:flex}
-.day-detail{
-  background:#0a0a0a;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:26px;
-  max-width:520px;
-  width:100%;
-  max-height:80vh;
-  overflow-y:auto;
-  box-shadow:0 20px 60px rgba(0,0,0,.6);
-}
-.day-detail-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:16px;
-}
-.day-detail-header h4{
-  margin:0;
-  color:var(--pink);
-  font-size:16px;
-  font-weight:700;
-  text-transform:none;
-  letter-spacing:.01em;
-}
-.day-detail-close{
-  background:none;
-  border:1px solid var(--line);
-  color:var(--grey);
-  font-size:13px;
-  line-height:1;
-  cursor:pointer;
-  padding:6px 10px;
-  border-radius:20px;
-}
-.day-detail-close:hover{border-color:var(--pink);color:var(--pink)}
-.day-detail-empty{color:var(--grey);font-size:13px;margin:0}
-.day-detail .session-card .sc-badge.badge-talent{border-color:#fff;color:#fff}
-.day-detail .session-card .sc-badge.badge-idp{border-color:var(--pink-deep);color:var(--pink-deep)}
-.day-detail .session-card .sc-badge.badge-holiday{border-color:var(--grey);color:var(--grey)}
 .social-icons{
   display:flex;
   flex-wrap:wrap;
@@ -1039,8 +937,8 @@ main section[id]{scroll-margin-top:16px}
   color:#bfe0ff;
 }
 .xmas-kicker em{font-style:normal;font-weight:800;color:#fff}
-.b-ctas{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-self:stretch}
-.b-ctas .b-cta{margin-top:0;align-self:stretch;text-align:center}
+.b-ctas{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}
+.b-ctas .b-cta{margin-top:0;flex:1 1 120px;text-align:center;white-space:nowrap}
 .banner-xmas .b-cta.tweede{background:transparent;color:#fff;border:1px solid rgba(190,225,255,.6)}
 .banner-bvb .b-cta.tweede{background:transparent;color:var(--bvb);border:1px solid rgba(255,224,0,.6);box-shadow:none}
 a.summary-card{display:block;color:inherit;text-decoration:none}
@@ -1061,22 +959,21 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .banner-shop{background:#000;border:1px solid rgba(243,140,170,.55)}
 .banner-shop .shop-top{display:block;padding:2px 0 8px}
 .banner-shop .b-eyebrow{color:var(--pink);margin:0}
-.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
-.shop-tile{aspect-ratio:1/1.02;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:9px}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}
+.shop-tile{aspect-ratio:1/1.25;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:7px}
 .shop-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:2px 0 5px;color:#fff}
+.banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:auto 0 5px;color:#fff}
 .banner-shop .b-title em{display:inline;font-style:normal;color:var(--pink)}
 .shop-line{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78);margin:0 0 12px}
 .shop-small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:-6px 0 12px}
-.shop-cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.shop-cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
 .shop-from{display:flex;align-items:baseline;gap:6px;margin:0}
 .shop-from small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .shop-from b{font-size:26px;font-weight:800;color:var(--pink);line-height:1}
 .banner-shop .b-cta{background:var(--pink);color:#000;margin-top:0}
 @media (max-width:980px){
   .banners{grid-template-columns:1fr}
-  .shop-grid{grid-template-columns:repeat(3,1fr)}
-  .banner{min-height:0;width:100%;max-width:470px;margin-left:auto;margin-right:auto}
+  .banner{min-height:0;width:100%;max-width:430px;margin-left:auto;margin-right:auto}
   
 }
 @media (max-width:980px){
@@ -1167,6 +1064,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
       <li><a href="over-ons.html">Over ons</a></li>
       <li><a href="coaches.html">Coaches</a></li>
       <li><a href="programmas.html">Programma's</a></li>
+      <li><a href="programmas.html#kalender">Kalender</a></li>
       <li><a href="bvb.html" class="nav-bvb">Borussia Dortmund <span class="nav-l2">Experience</span></a></li>
       <li><a href="my-rise.html" class="nav-myrise">My Rise</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -1189,7 +1087,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
             <img class="b-flyer" src="assets/images/winter-flyer-660.jpg" srcset="assets/images/winter-flyer-360.jpg 360w, assets/images/winter-flyer-660.jpg 660w, assets/images/winter-flyer-1080.jpg 1080w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px" width="1080" height="1480" decoding="async" alt="Flyer Winter Series, kerstvakantie 21, 22 en 27 december. Maandag 21 december 11:00 IDP in Sporthal Kouter te Leest (binnen) en 13:30 Talent bij KFC Muizen (buiten). Dinsdag 22 december 11:00 IDP en 13:30 Talent, beide binnen in Sporthal Kouter te Leest. Zondag 27 december 11:00 IDP binnen in Sporthal Kouter te Leest. Geboortejaren 2013 tot 2016, kleine groepen. Losse sessies en pakketten via My Rise.">
           </picture>
           <span class="b-ctas">
-            <a class="b-cta" href="my-rise.html?pakket=holiday">Registreer via My Rise &rarr;</a>
+            <a class="b-cta" href="my-rise.html?pakket=holiday">Registreer &rarr;</a>
             <a class="b-cta tweede" href="programmas.html#winterseries">Alle details</a>
           </span>
         </div>
@@ -1201,7 +1099,6 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
             <source type="image/avif" srcset="assets/images/bvb-flyer-v4-320.avif 320w, assets/images/bvb-flyer-v4-520.avif 520w, assets/images/bvb-flyer-v4-840.avif 840w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px">
             <img class="b-flyer" src="assets/images/bvb-flyer-v4-520.jpg" srcset="assets/images/bvb-flyer-v4-320.jpg 320w, assets/images/bvb-flyer-v4-520.jpg 520w, assets/images/bvb-flyer-v4-840.jpg 840w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px" width="520" height="735" loading="lazy" decoding="async" alt="Flyer Rise Academy goes Borussia Dortmund, 12 tot 14 februari 2027. Spelers 389 euro, supporters 149 euro.">
           </picture>
-          <span class="b-title">Rise Academy goes<em>Borussia Dortmund</em></span>
           <span class="b-ctas">
             <a class="b-cta" href="bvb.html#inschrijven">Registreer &rarr;</a>
             <a class="b-cta tweede" href="bvb.html">Ontdek de trip</a>
@@ -1465,6 +1362,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
       <li><a href="over-ons.html">Over ons</a></li>
       <li><a href="coaches.html">Coaches</a></li>
       <li><a href="programmas.html">Programma's</a></li>
+      <li><a href="programmas.html#kalender">Kalender</a></li>
       <li><a href="bvb.html">Borussia Dortmund Experience</a></li>
       <li><a href="my-rise.html">My Rise</a></li>
       <li><a href="contact.html">Contact</a></li>

@@ -302,8 +302,6 @@ td{color:rgba(255,255,255,.85)}
 .summary-card .row:first-child{border-top:none}
 .summary-card .row dt{color:var(--grey);text-transform:uppercase;letter-spacing:.04em;font-size:11px}
 .summary-card .row dd{margin:0;text-align:right;color:rgba(255,255,255,.9)}
-.cal-dot.dot-game1ai{background:var(--gold)}
-.day-detail .session-card .sc-badge.badge-game1ai{border-color:var(--gold);color:var(--gold)}
 .info-strip{
   display:flex;
   flex-wrap:wrap;
@@ -433,135 +431,35 @@ td{color:rgba(255,255,255,.85)}
 .cal-filter .cal-swatch{width:11px;height:11px;flex:none;border-radius:3px}
 .cal-filter[data-active="true"]{border-color:var(--pink);color:var(--pink)}
 .cal-filter[data-active="false"]{opacity:.35}
-.cal-months{
-  display:grid;
-  gap:22px;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+.cal-list{margin:0}
+.cal-mh{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin:24px 0 10px}
+.cal-list .cal-mh:first-child{margin-top:0}
+.cal-list .session-cards{margin:0}
+.session-card .sc-go{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);white-space:nowrap}
+.session-card .sc-go:hover{text-decoration:underline}
+.session-card .sc-go.is-done{color:var(--grey)}
+.session-card.is-past{opacity:.45}
+.cal-row .sc-loc{min-width:150px;text-align:right}
+.cal-row .sc-badge{flex:none}
+.cal-none{color:var(--grey);font-size:13px;margin:0}
+.cal-pastrow{margin:18px 0 0}
+.cal-pastbtn{
+  border:1px solid var(--line);background:transparent;color:var(--grey);
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 16px;border-radius:30px;cursor:pointer;
 }
-.cal-month{
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:16px;
+.cal-pastbtn:hover{border-color:var(--pink);color:var(--pink)}
+.session-card .sc-badge.badge-talent{border-color:#fff;color:#fff}
+.session-card .sc-badge.badge-idp{border-color:var(--pink-deep);color:var(--pink-deep)}
+.session-card .sc-badge.badge-holiday{border-color:var(--grey);color:var(--grey)}
+.session-card .sc-badge.badge-game1ai{border-color:var(--gold);color:var(--gold)}
+@media (max-width:760px){
+  .session-card{flex-wrap:wrap;gap:8px 12px;padding:12px 14px}
+  .session-card .sc-date{min-width:0;flex:1 1 100%}
+  .session-card .sc-time{flex:0 0 auto}
+  .session-card .sc-loc{min-width:0;text-align:left;white-space:normal}
+  .session-card .sc-go{margin-left:auto}
 }
-.cal-month h4{
-  margin:0 0 12px;
-  color:var(--pink);
-  font-size:13px;
-  font-weight:800;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  text-align:center;
-}
-.cal-grid{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:4px;
-  text-align:center;
-}
-.cal-grid .cal-dow{
-  font-size:9px;
-  color:var(--grey);
-  letter-spacing:.04em;
-  padding-bottom:4px;
-}
-.cal-grid .cal-day{
-  position:relative;
-  aspect-ratio:1/1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:11px;
-  color:rgba(255,255,255,.55);
-  border-radius:6px;
-  transition:background-color .15s;
-}
-.cal-grid .cal-day.empty{visibility:hidden}
-.cal-grid .cal-day.has-session{
-  color:#fff;
-  font-weight:700;
-  cursor:pointer;
-}
-.cal-grid .cal-day.has-session:hover{background:rgba(255,255,255,.1)}
-.cal-grid .cal-day.is-selected{
-  background:rgba(255,255,255,.05);
-  box-shadow:0 0 0 2px var(--pink) inset;
-}
-.cal-grid .cal-day .cal-dots{
-  position:absolute;
-  bottom:3px;
-  left:50%;
-  transform:translateX(-50%);
-  display:flex;
-  gap:3px;
-}
-.cal-dot{width:7px;height:7px;border-radius:2px}
-.cal-dot.dot-talent{background:#fff}
-.cal-dot.dot-idp{background:var(--pink-deep)}
-.cal-dot.dot-holiday{background:var(--grey)}
-.cal-dot.hidden-type{display:none}
-.cal-legend{
-  display:flex;
-  flex-wrap:wrap;
-  gap:16px;
-  margin:22px 0 0;
-  font-size:11px;
-  color:var(--grey);
-  text-transform:uppercase;
-  letter-spacing:.04em;
-}
-.cal-legend span{display:inline-flex;align-items:center;gap:6px}
-.day-detail-backdrop{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.75);
-  z-index:200;
-  align-items:center;
-  justify-content:center;
-  padding:24px;
-}
-.day-detail-backdrop.is-open{display:flex}
-.day-detail{
-  background:#0a0a0a;
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:26px;
-  max-width:520px;
-  width:100%;
-  max-height:80vh;
-  overflow-y:auto;
-  box-shadow:0 20px 60px rgba(0,0,0,.6);
-}
-.day-detail-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:16px;
-}
-.day-detail-header h4{
-  margin:0;
-  color:var(--pink);
-  font-size:16px;
-  font-weight:700;
-  text-transform:none;
-  letter-spacing:.01em;
-}
-.day-detail-close{
-  background:none;
-  border:1px solid var(--line);
-  color:var(--grey);
-  font-size:13px;
-  line-height:1;
-  cursor:pointer;
-  padding:6px 10px;
-  border-radius:20px;
-}
-.day-detail-close:hover{border-color:var(--pink);color:var(--pink)}
-.day-detail-empty{color:var(--grey);font-size:13px;margin:0}
-.day-detail .session-card .sc-badge.badge-talent{border-color:#fff;color:#fff}
-.day-detail .session-card .sc-badge.badge-idp{border-color:var(--pink-deep);color:var(--pink-deep)}
-.day-detail .session-card .sc-badge.badge-holiday{border-color:var(--grey);color:var(--grey)}
 .social-icons{
   display:flex;
   flex-wrap:wrap;
@@ -1038,8 +936,8 @@ main section[id]{scroll-margin-top:16px}
   color:#bfe0ff;
 }
 .xmas-kicker em{font-style:normal;font-weight:800;color:#fff}
-.b-ctas{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-self:stretch}
-.b-ctas .b-cta{margin-top:0;align-self:stretch;text-align:center}
+.b-ctas{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}
+.b-ctas .b-cta{margin-top:0;flex:1 1 120px;text-align:center;white-space:nowrap}
 .banner-xmas .b-cta.tweede{background:transparent;color:#fff;border:1px solid rgba(190,225,255,.6)}
 .banner-bvb .b-cta.tweede{background:transparent;color:var(--bvb);border:1px solid rgba(255,224,0,.6);box-shadow:none}
 a.summary-card{display:block;color:inherit;text-decoration:none}
@@ -1060,22 +958,21 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .banner-shop{background:#000;border:1px solid rgba(243,140,170,.55)}
 .banner-shop .shop-top{display:block;padding:2px 0 8px}
 .banner-shop .b-eyebrow{color:var(--pink);margin:0}
-.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
-.shop-tile{aspect-ratio:1/1.02;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:9px}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}
+.shop-tile{aspect-ratio:1/1.25;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:7px}
 .shop-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:2px 0 5px;color:#fff}
+.banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:auto 0 5px;color:#fff}
 .banner-shop .b-title em{display:inline;font-style:normal;color:var(--pink)}
 .shop-line{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78);margin:0 0 12px}
 .shop-small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:-6px 0 12px}
-.shop-cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.shop-cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:0}
 .shop-from{display:flex;align-items:baseline;gap:6px;margin:0}
 .shop-from small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .shop-from b{font-size:26px;font-weight:800;color:var(--pink);line-height:1}
 .banner-shop .b-cta{background:var(--pink);color:#000;margin-top:0}
 @media (max-width:980px){
   .banners{grid-template-columns:1fr}
-  .shop-grid{grid-template-columns:repeat(3,1fr)}
-  .banner{min-height:0;width:100%;max-width:470px;margin-left:auto;margin-right:auto}
+  .banner{min-height:0;width:100%;max-width:430px;margin-left:auto;margin-right:auto}
   
 }
 @media (max-width:980px){
@@ -1114,6 +1011,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
       <li><a href="over-ons.html">Over ons</a></li>
       <li><a href="coaches.html">Coaches</a></li>
       <li><a href="programmas.html" aria-current="page">Programma's</a></li>
+      <li><a href="programmas.html#kalender">Kalender</a></li>
       <li><a href="bvb.html" class="nav-bvb">Borussia Dortmund <span class="nav-l2">Experience</span></a></li>
       <li><a href="my-rise.html" class="nav-myrise">My Rise</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -1208,7 +1106,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
   <section>
     <div class="wrap program-block" id="kalender">
       <h2>Kalender</h2>
-      <p>Alle sessies in één overzicht. Filter op programma om alleen te tonen wat voor jou relevant is.</p>
+      <p>Alle sessies op een rij: datum, uur, programma en locatie. Filter op programma en boek rechtstreeks. Je hebt geen account nodig om de planning te bekijken.</p>
 
       <div class="calendar-filters">
         <button type="button" class="cal-filter" data-type="talent" data-active="true"><span class="cal-swatch" style="background:#fff"></span>Talent Sessions</button>
@@ -1217,7 +1115,9 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
         <button type="button" class="cal-filter" data-type="game1ai" data-active="true"><span class="cal-swatch" style="background:var(--gold)"></span>Game1.AI Testing</button>
       </div>
 
-      <div class="cal-months" id="calMonths"></div>
+      <div class="cal-list" id="calList"></div>
+      <p class="cal-none" id="calNone" hidden>Geen sessies met deze filter.</p>
+      <p class="cal-pastrow"><button type="button" class="cal-pastbtn" id="calPastBtn" aria-expanded="false">Toon ook voorbije sessies</button></p>
       <p class="chips-note">Januari – maart 2027 volgt van zodra de data bevestigd zijn.</p>
     </div>
   </section>
@@ -1413,17 +1313,6 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
   </section>
 </main>
 
-<div class="day-detail-backdrop" id="dayDetailBackdrop">
-  <div class="day-detail" id="dayDetail" role="dialog" aria-modal="true" aria-labelledby="dayDetailTitle">
-    <div class="day-detail-header">
-      <h4 id="dayDetailTitle">Selecteer een dag</h4>
-      <button type="button" class="day-detail-close" id="dayDetailClose">Sluiten</button>
-    </div>
-    <p class="day-detail-empty" id="dayDetailEmpty">Klik op een gemarkeerde dag in de kalender om de sessies van die dag te bekijken.</p>
-    <div class="session-cards" id="dayDetailList"></div>
-  </div>
-</div>
-
 <footer>
   <nav aria-label="Voettekstnavigatie">
     <ul class="footer-nav">
@@ -1431,6 +1320,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
       <li><a href="over-ons.html">Over ons</a></li>
       <li><a href="coaches.html">Coaches</a></li>
       <li><a href="programmas.html">Programma's</a></li>
+      <li><a href="programmas.html#kalender">Kalender</a></li>
       <li><a href="bvb.html">Borussia Dortmund Experience</a></li>
       <li><a href="my-rise.html">My Rise</a></li>
       <li><a href="contact.html">Contact</a></li>
@@ -1454,163 +1344,127 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 <script>
 (function(){
   var TYPE_INFO = {
-    talent:  {label:'Talent Sessions', badge:'badge-talent'},
-    idp:     {label:'IDP Sessions',    badge:'badge-idp'},
-    holiday: {label:'Winter Series',  badge:'badge-holiday'},
-    game1ai: {label:'Game1.AI Testing', badge:'badge-game1ai'}
+    talent:  {label:'Talent Sessions',  badge:'badge-talent',  pakket:'talent'},
+    idp:     {label:'IDP Sessions',     badge:'badge-idp',     pakket:'idp'},
+    holiday: {label:'Winter Series',    badge:'badge-holiday', pakket:'holiday'},
+    game1ai: {label:'Game1.AI Testing', badge:'badge-game1ai', pakket:'game1ai'}
   };
 
-  var LOC_TALENT = 'KFC Muizen';
-  var LOC_IDP    = 'VC Leest';
-  var LOC_HOLIDAY = 'KFC Muizen';
+  var LOC_TALENT  = 'KFC Muizen';
+  var LOC_IDP     = 'VC Leest';
   var LOC_KOUTER  = 'Sporthal Kouter, Leest';
   var LOC_GAME1AI = 'VC Leest';
 
   var SESSIONS = [
-    // Talent Sessions (regular)
-    {date:'2026-09-16',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
-    {date:'2026-09-23',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
-    {date:'2026-09-30',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
-    {date:'2026-10-07',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
-    {date:'2026-10-14',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
-    {date:'2026-10-21',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
-    {date:'2026-11-18',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
-    {date:'2026-11-25',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
-    // IDP Sessions (regular)
-    {date:'2026-09-20',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
-    // 27/9 vervangen door Game1.AI Testing — zie verderop.
-    {date:'2026-10-04',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
-    {date:'2026-10-11',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
-    {date:'2026-10-18',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
-    {date:'2026-11-15',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
-    {date:'2026-11-22',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
-    {date:'2026-12-06',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
-    // Winter Series
-    {date:'2026-11-02',type:'holiday',time:'10u–11u',loc:LOC_HOLIDAY,note:'IDP'},
-    {date:'2026-11-03',type:'holiday',time:'10u–11u30',loc:LOC_HOLIDAY,note:'Talent'},
-    {date:'2026-11-04',type:'holiday',time:'10u–11u',loc:LOC_HOLIDAY,note:'IDP'},
-    {date:'2026-11-05',type:'holiday',time:'10u–11u30',loc:LOC_HOLIDAY,note:'Talent'},
-    {date:'2026-11-06',type:'holiday',time:'10u–11u',loc:LOC_HOLIDAY,note:'IDP'},
-    {date:'2026-12-21',type:'holiday',time:'11u–12u',loc:LOC_KOUTER,note:'IDP'},
-    {date:'2026-12-21',type:'holiday',time:'13u30–15u',loc:LOC_TALENT,note:'Talent'},
-    {date:'2026-12-22',type:'holiday',time:'11u–12u',loc:LOC_KOUTER,note:'IDP'},
-    {date:'2026-12-22',type:'holiday',time:'13u30–15u',loc:LOC_KOUTER,note:'Talent'},
-    {date:'2026-12-27',type:'holiday',time:'11u–12u',loc:LOC_KOUTER,note:'IDP'},
+    // Talent Sessions (wekelijks)
+    {date:'2026-09-16',type:'talent',time:'15:00-17:30',loc:LOC_TALENT},
+    {date:'2026-09-23',type:'talent',time:'15:00-17:30',loc:LOC_TALENT},
+    {date:'2026-09-30',type:'talent',time:'15:00-17:30',loc:LOC_TALENT},
+    {date:'2026-10-07',type:'talent',time:'15:00-17:30',loc:LOC_TALENT},
+    {date:'2026-10-14',type:'talent',time:'15:00-17:30',loc:LOC_TALENT},
+    {date:'2026-10-21',type:'talent',time:'15:00-17:30',loc:LOC_TALENT},
+    {date:'2026-11-18',type:'talent',time:'15:00-17:30',loc:LOC_TALENT},
+    {date:'2026-11-25',type:'talent',time:'15:00-17:30',loc:LOC_TALENT},
+    // IDP Sessions (wekelijks)
+    {date:'2026-09-20',type:'idp',time:'14:00-15:00',loc:LOC_IDP},
+    // 27/9 vervangen door Game1.AI Testing - zie verderop.
+    {date:'2026-10-04',type:'idp',time:'14:00-15:00',loc:LOC_IDP},
+    {date:'2026-10-11',type:'idp',time:'14:00-15:00',loc:LOC_IDP},
+    {date:'2026-10-18',type:'idp',time:'14:00-15:00',loc:LOC_IDP},
+    {date:'2026-11-15',type:'idp',time:'14:00-15:00',loc:LOC_IDP},
+    {date:'2026-11-22',type:'idp',time:'14:00-15:00',loc:LOC_IDP},
+    {date:'2026-12-06',type:'idp',time:'14:00-15:00',loc:LOC_IDP},
+    // Winter Series - herfstvakantie
+    {date:'2026-11-02',type:'holiday',time:'10:00-11:00',loc:LOC_TALENT,note:'IDP'},
+    {date:'2026-11-03',type:'holiday',time:'10:00-11:30',loc:LOC_TALENT,note:'Talent'},
+    {date:'2026-11-04',type:'holiday',time:'10:00-11:00',loc:LOC_TALENT,note:'IDP'},
+    {date:'2026-11-05',type:'holiday',time:'10:00-11:30',loc:LOC_TALENT,note:'Talent'},
+    {date:'2026-11-06',type:'holiday',time:'10:00-11:00',loc:LOC_TALENT,note:'IDP'},
+    // Winter Series - kerstvakantie
+    {date:'2026-12-21',type:'holiday',time:'11:00-12:00',loc:LOC_KOUTER,note:'IDP'},
+    {date:'2026-12-21',type:'holiday',time:'13:30-15:00',loc:LOC_TALENT,note:'Talent'},
+    {date:'2026-12-22',type:'holiday',time:'11:00-12:00',loc:LOC_KOUTER,note:'IDP'},
+    {date:'2026-12-22',type:'holiday',time:'13:30-15:00',loc:LOC_KOUTER,note:'Talent'},
+    {date:'2026-12-27',type:'holiday',time:'11:00-12:00',loc:LOC_KOUTER,note:'IDP'},
     // Game1.AI Testing
-    {date:'2026-09-27',type:'game1ai',time:'13:00–15:00',loc:LOC_GAME1AI}
+    {date:'2026-09-27',type:'game1ai',time:'13:00-15:00',loc:LOC_GAME1AI}
   ];
 
-  var MONTHS = [
-    {year:2026, month:9, label:"September '26"},
-    {year:2026, month:10, label:"Oktober '26"},
-    {year:2026, month:11, label:"November '26"},
-    {year:2026, month:12, label:"December '26"}
-  ];
-  var DOW = ['Ma','Di','Wo','Do','Vr','Za','Zo'];
-  var WEEKDAY_FULL = ['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
-  var MONTH_FULL = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var WEEKDAG = ['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+  var MAAND      = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var MAAND_KORT = ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'];
 
-  function pad(n){ return String(n).padStart(2,'0'); }
+  function datumVan(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
 
-  function renderCalendar(){
-    var container = document.getElementById('calMonths');
-    if(!container) return;
-    MONTHS.forEach(function(m){
-      var first = new Date(m.year, m.month-1, 1);
-      var daysInMonth = new Date(m.year, m.month, 0).getDate();
-      var leading = first.getDay();
-      leading = leading === 0 ? 6 : leading - 1;
+  var VANDAAG = new Date(); VANDAAG.setHours(0,0,0,0);
 
-      var monthEl = document.createElement('div');
-      monthEl.className = 'cal-month';
-      var html = '<h4>' + m.label + '</h4><div class="cal-grid">';
-      DOW.forEach(function(d){ html += '<div class="cal-dow">' + d + '</div>'; });
-      for (var i = 0; i < leading; i++) html += '<div class="cal-day empty"></div>';
-      for (var d = 1; d <= daysInMonth; d++) {
-        var iso = m.year + '-' + pad(m.month) + '-' + pad(d);
-        var daySessions = SESSIONS.filter(function(s){ return s.date === iso; });
-        var typesToday = [];
-        daySessions.forEach(function(s){ if (typesToday.indexOf(s.type) === -1) typesToday.push(s.type); });
-        var dots = '';
-        typesToday.forEach(function(t){
-          dots += '<span class="cal-dot dot-' + t + '" data-type="' + t + '"></span>';
-        });
-        var hasSession = typesToday.length > 0;
-        html += '<div class="cal-day' + (hasSession ? ' has-session' : '') + '" data-date="' + (hasSession ? iso : '') + '">' + d + (dots ? '<div class="cal-dots">' + dots + '</div>' : '') + '</div>';
-      }
-      html += '</div>';
-      monthEl.innerHTML = html;
-      container.appendChild(monthEl);
+  var lijst   = document.getElementById('calList');
+  var leeg    = document.getElementById('calNone');
+  var pastBtn = document.getElementById('calPastBtn');
+  if (!lijst) return;
+  var toonVoorbij = false;
+
+  function teken(){
+    var actief = {};
+    document.querySelectorAll('.cal-filter').forEach(function(b){
+      actief[b.getAttribute('data-type')] = b.getAttribute('data-active') === 'true';
     });
+
+    var rijen = SESSIONS.filter(function(s){
+      if (!actief[s.type]) return false;
+      if (!toonVoorbij && datumVan(s.date) < VANDAAG) return false;
+      return true;
+    }).sort(function(a,b){
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return a.time < b.time ? -1 : (a.time > b.time ? 1 : 0);
+    });
+
+    var html = '', vorige = '';
+    rijen.forEach(function(s){
+      var d = datumVan(s.date);
+      var maand = MAAND[d.getMonth()] + ' ' + d.getFullYear();
+      if (maand !== vorige){
+        if (vorige) html += '</div>';
+        html += '<h3 class="cal-mh">' + maand + '</h3><div class="session-cards">';
+        vorige = maand;
+      }
+      var info = TYPE_INFO[s.type];
+      var badge = s.note ? info.label + ' \u00b7 ' + s.note : info.label;
+      var voorbij = d < VANDAAG;
+      html += '<div class="session-card cal-row' + (voorbij ? ' is-past' : '') + '">' +
+                '<div class="sc-date"><span class="sc-day">' + WEEKDAG[d.getDay()] + '</span>' +
+                  d.getDate() + ' ' + MAAND_KORT[d.getMonth()] + '</div>' +
+                '<div class="sc-time">' + s.time.replace('-', '\u2013') + '</div>' +
+                '<div class="sc-badge ' + info.badge + '">' + badge + '</div>' +
+                '<div class="sc-loc">' + s.loc + '</div>' +
+                (voorbij
+                  ? '<span class="sc-go is-done">Voorbij</span>'
+                  : '<a class="sc-go" href="my-rise.html?pakket=' + info.pakket + '">Boek \u2192</a>') +
+              '</div>';
+    });
+    if (vorige) html += '</div>';
+
+    lijst.innerHTML = html;
+    if (leeg) leeg.hidden = rijen.length > 0;
   }
-  renderCalendar();
 
   document.querySelectorAll('.cal-filter').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var type = btn.getAttribute('data-type');
-      var active = btn.getAttribute('data-active') === 'true';
-      btn.setAttribute('data-active', active ? 'false' : 'true');
-      document.querySelectorAll('.cal-dot[data-type="' + type + '"]').forEach(function(dot){
-        dot.classList.toggle('hidden-type', active);
-      });
+      btn.setAttribute('data-active', btn.getAttribute('data-active') === 'true' ? 'false' : 'true');
+      teken();
     });
   });
 
-  // Day detail: click a day to pop over the calendar with that day's sessions
-  var dayDetailBackdrop = document.getElementById('dayDetailBackdrop');
-  var dayDetailTitle = document.getElementById('dayDetailTitle');
-  var dayDetailEmpty = document.getElementById('dayDetailEmpty');
-  var dayDetailList = document.getElementById('dayDetailList');
-  var dayDetailClose = document.getElementById('dayDetailClose');
-
-  function formatDate(iso){
-    var parts = iso.split('-').map(Number);
-    var d = new Date(parts[0], parts[1]-1, parts[2]);
-    return WEEKDAY_FULL[d.getDay()] + ' ' + parts[2] + ' ' + MONTH_FULL[parts[1]-1] + ' ' + parts[0];
+  if (pastBtn){
+    pastBtn.addEventListener('click', function(){
+      toonVoorbij = !toonVoorbij;
+      pastBtn.setAttribute('aria-expanded', toonVoorbij ? 'true' : 'false');
+      pastBtn.textContent = toonVoorbij ? 'Verberg voorbije sessies' : 'Toon ook voorbije sessies';
+      teken();
+    });
   }
 
-  function openDayDetail(iso, dayEl){
-    document.querySelectorAll('.cal-day.is-selected').forEach(function(el){ el.classList.remove('is-selected'); });
-    if (dayEl) dayEl.classList.add('is-selected');
-
-    var daySessions = SESSIONS.filter(function(s){ return s.date === iso; });
-    dayDetailTitle.textContent = formatDate(iso);
-    dayDetailEmpty.style.display = daySessions.length ? 'none' : 'block';
-    dayDetailEmpty.textContent = 'Geen sessies gepland op deze dag.';
-
-    dayDetailList.innerHTML = daySessions.map(function(s){
-      var info = TYPE_INFO[s.type];
-      var badgeText = s.note ? info.label + ' · ' + s.note : info.label;
-      return '<div class="session-card">' +
-        '<div class="sc-date">' + s.time + '</div>' +
-        '<div class="sc-time">' + s.loc + '</div>' +
-        '<div class="sc-badge ' + info.badge + '">' + badgeText + '</div>' +
-        '</div>';
-    }).join('');
-
-    dayDetailBackdrop.classList.add('is-open');
-  }
-
-  function closeDayDetail(){
-    dayDetailBackdrop.classList.remove('is-open');
-    document.querySelectorAll('.cal-day.is-selected').forEach(function(el){ el.classList.remove('is-selected'); });
-  }
-
-  document.getElementById('calMonths').addEventListener('click', function(e){
-    var dayEl = e.target.closest('.cal-day.has-session');
-    if (!dayEl) return;
-    openDayDetail(dayEl.getAttribute('data-date'), dayEl);
-  });
-
-  dayDetailClose.addEventListener('click', closeDayDetail);
-
-  dayDetailBackdrop.addEventListener('click', function(e){
-    if (e.target === dayDetailBackdrop) closeDayDetail();
-  });
-
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && dayDetailBackdrop.classList.contains('is-open')) closeDayDetail();
-  });
+  teken();
 })();
 </script>
 
