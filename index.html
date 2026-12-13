@@ -273,14 +273,12 @@ td{color:rgba(255,255,255,.85)}
 .summary-grid{
   display:grid;
   gap:18px;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(var(--sum-cols,4),1fr);
   margin:0 0 20px;
 }
 @media (max-width:900px){.summary-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.summary-grid{grid-template-columns:1fr}}
-.summary-grid-note{grid-column:var(--note-col,4);margin-top:0}
-@media (max-width:900px){.summary-grid-note{grid-column:var(--note-col-md,2)}}
-@media (max-width:520px){.summary-grid-note{grid-column:1}}
+.summary-grid-note{grid-column:1/-1;margin-top:0}
 .summary-card{
   background:var(--panel);
   border:1px solid var(--line);
@@ -498,7 +496,6 @@ td{color:rgba(255,255,255,.85)}
   gap:3px;
 }
 .cal-dot{width:7px;height:7px;border-radius:2px}
-.cal-dot.dot-amclub{background:var(--pink)}
 .cal-dot.dot-talent{background:#fff}
 .cal-dot.dot-idp{background:var(--pink-deep)}
 .cal-dot.dot-holiday{background:var(--grey)}
@@ -563,7 +560,6 @@ td{color:rgba(255,255,255,.85)}
 }
 .day-detail-close:hover{border-color:var(--pink);color:var(--pink)}
 .day-detail-empty{color:var(--grey);font-size:13px;margin:0}
-.day-detail .session-card .sc-badge.badge-amclub{border-color:var(--pink);color:var(--pink)}
 .day-detail .session-card .sc-badge.badge-talent{border-color:#fff;color:#fff}
 .day-detail .session-card .sc-badge.badge-idp{border-color:var(--pink-deep);color:var(--pink-deep)}
 .day-detail .session-card .sc-badge.badge-holiday{border-color:var(--grey);color:var(--grey)}
@@ -1014,7 +1010,7 @@ main section[id]{scroll-margin-top:16px}
 .banner-bvb .b-title{margin-bottom:12px}
 .banner-bvb .b-title em{display:block;font-style:normal;color:var(--bvb);font-size:clamp(21px,1.9vw,24px);letter-spacing:-.01em;line-height:1.02;margin-top:2px;white-space:nowrap}
 .banner-bvb .b-sub{color:rgba(255,255,255,.78)}
-.banner-bvb .b-flyer{width:212px;height:auto;margin:2px auto 12px;border-radius:6px;box-shadow:0 0 0 2px var(--bvb),0 8px 28px rgba(255,224,0,.35)}
+.banner-bvb .b-flyer{display:block;width:100%;height:auto;margin:2px 0 14px;border-radius:8px;box-shadow:0 0 0 2px var(--bvb),0 10px 30px rgba(255,224,0,.3)}
 .banner-bvb .b-cta{background:var(--bvb);color:#000;box-shadow:0 4px 18px rgba(255,224,0,.35)}
 .banner-xmas{background:linear-gradient(165deg,#0b2545 0%,#13315c 55%,#1d4e89 100%);border:1px solid rgba(190,225,255,.55)}
 .banner-xmas::before,.banner-xmas::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -1043,9 +1039,10 @@ main section[id]{scroll-margin-top:16px}
   color:#bfe0ff;
 }
 .xmas-kicker em{font-style:normal;font-weight:800;color:#fff}
-.xmas-ctas{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-self:stretch}
-.xmas-ctas .b-cta{margin-top:0;align-self:stretch;text-align:center}
-.xmas-ctas .b-cta.tweede{background:transparent;color:#fff;border:1px solid rgba(190,225,255,.6)}
+.b-ctas{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.b-ctas .b-cta{margin-top:0;align-self:stretch;text-align:center}
+.banner-xmas .b-cta.tweede{background:transparent;color:#fff;border:1px solid rgba(190,225,255,.6)}
+.banner-bvb .b-cta.tweede{background:transparent;color:var(--bvb);border:1px solid rgba(255,224,0,.6);box-shadow:none}
 a.summary-card{display:block;color:inherit;text-decoration:none}
 a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);background:rgba(243,140,170,.1);text-decoration:none}
 .sc-book{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
@@ -1064,7 +1061,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .banner-shop{background:#000;border:1px solid rgba(243,140,170,.55)}
 .banner-shop .shop-top{display:block;padding:2px 0 8px}
 .banner-shop .b-eyebrow{color:var(--pink);margin:0}
-.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
 .shop-tile{aspect-ratio:1/1.02;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:9px}
 .shop-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:2px 0 5px;color:#fff}
@@ -1078,7 +1075,8 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .banner-shop .b-cta{background:var(--pink);color:#000;margin-top:0}
 @media (max-width:980px){
   .banners{grid-template-columns:1fr}
-  .banner{min-height:0}
+  .shop-grid{grid-template-columns:repeat(3,1fr)}
+  .banner{min-height:0;width:100%;max-width:470px;margin-left:auto;margin-right:auto}
   
 }
 @media (max-width:980px){
@@ -1126,7 +1124,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
       "name": "Waar en wanneer wordt er getraind?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "De 7AM Club traint op woensdagochtend van 7:00 tot 8:00 indoor in het centrum van Mechelen. De Talent Sessions volgen op woensdagnamiddag van 15:00 tot 16:30 bij KFC Muizen. De IDP Sessions gaan door op zondag van 14:00 tot 15:00 bij VC Leest. Tijdens de schoolvakanties loopt de Winter Series bij KFC Muizen."
+        "text": "De Talent Sessions gaan door op woensdagnamiddag van 15:00 tot 16:30 bij KFC Muizen. De IDP Sessions op zondag van 14:00 tot 15:00 bij VC Leest. Tijdens de schoolvakanties loopt de Winter Series, grotendeels binnen in Sporthal Kouter in Leest en voor een enkele sessie op het kunstgras van KFC Muizen."
       }
     },
     {
@@ -1150,7 +1148,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
       "name": "Kan ik een sessie annuleren?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Voor de 7AM Club en de Talent Sessions kan dat tot 12 uur op voorhand, voor de IDP Sessions tot 48 uur op voorhand. Bij ziekte of blessure neem je best rechtstreeks contact met ons op."
+        "text": "Ja. Voor de Talent Sessions kan dat tot 12 uur op voorhand, voor de IDP Sessions tot 48 uur op voorhand. Bij ziekte of blessure neem je best rechtstreeks contact met ons op."
       }
     }
   ]
@@ -1187,25 +1185,28 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
         <div class="banner banner-xmas">
           <span class="b-eyebrow">Winter Series &middot; Kerstvakantie</span>
           <picture>
-            <source type="image/avif" srcset="assets/images/winter-flyer-360.avif 360w, assets/images/winter-flyer-660.avif 660w, assets/images/winter-flyer-1080.avif 1080w" sizes="(max-width:980px) calc(100vw - 138px), 325px">
-            <img class="b-flyer" src="assets/images/winter-flyer-660.jpg" srcset="assets/images/winter-flyer-360.jpg 360w, assets/images/winter-flyer-660.jpg 660w, assets/images/winter-flyer-1080.jpg 1080w" sizes="(max-width:980px) calc(100vw - 138px), 325px" width="1080" height="1480" decoding="async" alt="Flyer Winter Series, kerstvakantie 21, 22 en 27 december. Maandag 21 december 11:00 IDP in Sporthal Kouter te Leest (binnen) en 13:30 Talent bij KFC Muizen (buiten). Dinsdag 22 december 11:00 IDP en 13:30 Talent, beide binnen in Sporthal Kouter te Leest. Zondag 27 december 11:00 IDP binnen in Sporthal Kouter te Leest. Geboortejaren 2013 tot 2016, kleine groepen. Losse sessies en pakketten via My Rise.">
+            <source type="image/avif" srcset="assets/images/winter-flyer-360.avif 360w, assets/images/winter-flyer-660.avif 660w, assets/images/winter-flyer-1080.avif 1080w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px">
+            <img class="b-flyer" src="assets/images/winter-flyer-660.jpg" srcset="assets/images/winter-flyer-360.jpg 360w, assets/images/winter-flyer-660.jpg 660w, assets/images/winter-flyer-1080.jpg 1080w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px" width="1080" height="1480" decoding="async" alt="Flyer Winter Series, kerstvakantie 21, 22 en 27 december. Maandag 21 december 11:00 IDP in Sporthal Kouter te Leest (binnen) en 13:30 Talent bij KFC Muizen (buiten). Dinsdag 22 december 11:00 IDP en 13:30 Talent, beide binnen in Sporthal Kouter te Leest. Zondag 27 december 11:00 IDP binnen in Sporthal Kouter te Leest. Geboortejaren 2013 tot 2016, kleine groepen. Losse sessies en pakketten via My Rise.">
           </picture>
-          <span class="xmas-ctas">
+          <span class="b-ctas">
             <a class="b-cta" href="my-rise.html?pakket=holiday">Registreer via My Rise &rarr;</a>
             <a class="b-cta tweede" href="programmas.html#winterseries">Alle details</a>
           </span>
         </div>
 
         <!-- DORTMUND (midden) -->
-        <a class="banner banner-bvb" href="bvb.html" aria-label="Rise Academy goes Borussia Dortmund">
+        <div class="banner banner-bvb">
           <span class="b-eyebrow">Voetbaltrip &middot; 12&ndash;14 feb 2027</span>
           <picture>
-            <source type="image/avif" srcset="assets/images/bvb-flyer-v4-320.avif 320w, assets/images/bvb-flyer-v4-520.avif 520w" sizes="212px">
-            <img class="b-flyer" src="assets/images/bvb-flyer-v4-520.jpg" srcset="assets/images/bvb-flyer-v4-320.jpg 320w, assets/images/bvb-flyer-v4-520.jpg 520w" sizes="212px" width="520" height="735" loading="lazy" decoding="async" alt="Flyer Rise Academy goes Borussia Dortmund, 12 tot 14 februari 2027">
+            <source type="image/avif" srcset="assets/images/bvb-flyer-v4-320.avif 320w, assets/images/bvb-flyer-v4-520.avif 520w, assets/images/bvb-flyer-v4-840.avif 840w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px">
+            <img class="b-flyer" src="assets/images/bvb-flyer-v4-520.jpg" srcset="assets/images/bvb-flyer-v4-320.jpg 320w, assets/images/bvb-flyer-v4-520.jpg 520w, assets/images/bvb-flyer-v4-840.jpg 840w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px" width="520" height="735" loading="lazy" decoding="async" alt="Flyer Rise Academy goes Borussia Dortmund, 12 tot 14 februari 2027. Spelers 389 euro, supporters 149 euro.">
           </picture>
           <span class="b-title">Rise Academy goes<em>Borussia Dortmund</em></span>
-          <span class="b-cta" style="margin-top:14px">Ontdek de trip &rarr;</span>
-        </a>
+          <span class="b-ctas">
+            <a class="b-cta" href="bvb.html#inschrijven">Registreer &rarr;</a>
+            <a class="b-cta tweede" href="bvb.html">Ontdek de trip</a>
+          </span>
+        </div>
 
         <!-- SHOP (rechts, zwart) -->
         <a class="banner banner-shop" href="my-rise.html" aria-label="Rise shop">
@@ -1334,27 +1335,16 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
     <div class="wrap">
       <h2>Voor wie</h2>
       <p>We staan open voor spelers van alle clubs en niveaus. Je hoeft dus niet bij een bepaalde club te spelen om bij ons te trainen: onze sessies komen bovenop wat een speler bij zijn of haar eigen club doet, en vervangen die trainingen niet.</p>
-      <p>Momenteel richten we ons op de geboortejaren <strong>2013 tot en met 2016</strong>, zowel jongens als meisjes. Omdat we in kleine groepen werken — 4 tot 6 spelers per coach bij de IDP Sessions, 6 tot 12 bij de 7AM Club en de Talent Sessions — is het aantal plaatsen per sessie beperkt.</p>
+      <p>Momenteel richten we ons op de geboortejaren <strong>2013 tot en met 2016</strong>, zowel jongens als meisjes. Omdat we in kleine groepen werken — 4 tot 6 spelers per coach bij de IDP Sessions, 6 tot 12 bij de Talent Sessions — is het aantal plaatsen per sessie beperkt.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <h2>Programma's</h2>
-      <p>Op woensdagochtend nemen we voorsprong op de rest met onze <a href="programmas.html#amclub"><strong>7AM CLUB</strong></a> ochtendsessies. Is 7AM te vroeg? Sluit dan 's namiddags aan bij de <a href="programmas.html#talent"><strong>TALENT SESSIONS</strong></a>. Op zondag werken we in kleine groepen en specifiek op maat van de spelers tijdens de <a href="programmas.html#idp"><strong>INDIVIDUAL DEVELOPMENT PLAN (IDP) SESSIONS</strong></a>. Tijdens de schoolvakanties loopt daarnaast de <a href="programmas.html#winterseries"><strong>WINTER SERIES</strong></a>.</p>
+      <p>Op woensdagnamiddag werken we aan techniek en spelinzicht tijdens de <a href="programmas.html#talent"><strong>TALENT SESSIONS</strong></a>. Op zondag werken we in kleine groepen en specifiek op maat van de spelers tijdens de <a href="programmas.html#idp"><strong>INDIVIDUAL DEVELOPMENT PLAN (IDP) SESSIONS</strong></a>. Tijdens de schoolvakanties loopt daarnaast de <a href="programmas.html#winterseries"><strong>WINTER SERIES</strong></a>.</p>
 
-      <div class="summary-grid">
-        <div class="summary-card">
-          <h3>7AM Club</h3>
-          <dl>
-            <div class="row"><dt>Dag</dt><dd>Woe</dd></div>
-            <div class="row"><dt>Timing</dt><dd>7:00–8:00</dd></div>
-            <div class="row"><dt>Locatie</dt><dd>Centrum Mechelen</dd></div>
-            <div class="row"><dt>#Spelers</dt><dd>6–12</dd></div>
-            <div class="row"><dt>Veld</dt><dd>Indoor</dd></div>
-            <div class="row"><dt>Focus</dt><dd>Techniek + activatie</dd></div>
-          </dl>
-        </div>
+      <div class="summary-grid" style="--sum-cols:3">
         <div class="summary-card">
           <h3>Talent</h3>
           <dl>
@@ -1382,9 +1372,9 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
           <dl>
             <div class="row"><dt>Dag</dt><dd>Dagelijks*</dd></div>
             <div class="row"><dt>Timing</dt><dd>AM / PM</dd></div>
-            <div class="row"><dt>Locatie</dt><dd>KFC Muizen</dd></div>
+            <div class="row"><dt>Locatie</dt><dd>Leest / Muizen</dd></div>
             <div class="row"><dt>#Spelers</dt><dd>N.A.</dd></div>
-            <div class="row"><dt>Veld</dt><dd>Kunstgras</dd></div>
+            <div class="row"><dt>Veld</dt><dd>Zaal / kunstgras</dd></div>
             <div class="row"><dt>Focus</dt><dd>Talent &amp; IDP</dd></div>
           </dl>
         </div>
@@ -1436,7 +1426,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
         </details>
         <details>
           <summary>Waar en wanneer wordt er getraind?</summary>
-          <p>De 7AM Club traint op woensdagochtend van 7:00 tot 8:00 indoor in het centrum van Mechelen. De Talent Sessions volgen op woensdagnamiddag van 15:00 tot 16:30 bij KFC Muizen. De IDP Sessions gaan door op zondag van 14:00 tot 15:00 bij VC Leest. Tijdens de schoolvakanties loopt de Winter Series bij KFC Muizen.</p>
+          <p>De Talent Sessions gaan door op woensdagnamiddag van 15:00 tot 16:30 bij KFC Muizen. De IDP Sessions op zondag van 14:00 tot 15:00 bij VC Leest. Tijdens de schoolvakanties loopt de Winter Series, grotendeels binnen in Sporthal Kouter in Leest en voor een enkele sessie op het kunstgras van KFC Muizen.</p>
         </details>
         <details>
           <summary>Hoe schrijf ik mijn kind in?</summary>
@@ -1448,7 +1438,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
         </details>
         <details>
           <summary>Kan ik een sessie annuleren?</summary>
-          <p>Ja. Voor de 7AM Club en de Talent Sessions kan dat tot 12 uur op voorhand, voor de IDP Sessions tot 48 uur op voorhand. Bij ziekte of blessure neem je best rechtstreeks contact met ons op.</p>
+          <p>Ja. Voor de Talent Sessions kan dat tot 12 uur op voorhand, voor de IDP Sessions tot 48 uur op voorhand. Bij ziekte of blessure neem je best rechtstreeks contact met ons op.</p>
         </details>
       </div>
     </div>

@@ -272,14 +272,12 @@ td{color:rgba(255,255,255,.85)}
 .summary-grid{
   display:grid;
   gap:18px;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(var(--sum-cols,4),1fr);
   margin:0 0 20px;
 }
 @media (max-width:900px){.summary-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.summary-grid{grid-template-columns:1fr}}
-.summary-grid-note{grid-column:var(--note-col,4);margin-top:0}
-@media (max-width:900px){.summary-grid-note{grid-column:var(--note-col-md,2)}}
-@media (max-width:520px){.summary-grid-note{grid-column:1}}
+.summary-grid-note{grid-column:1/-1;margin-top:0}
 .summary-card{
   background:var(--panel);
   border:1px solid var(--line);
@@ -497,7 +495,6 @@ td{color:rgba(255,255,255,.85)}
   gap:3px;
 }
 .cal-dot{width:7px;height:7px;border-radius:2px}
-.cal-dot.dot-amclub{background:var(--pink)}
 .cal-dot.dot-talent{background:#fff}
 .cal-dot.dot-idp{background:var(--pink-deep)}
 .cal-dot.dot-holiday{background:var(--grey)}
@@ -562,7 +559,6 @@ td{color:rgba(255,255,255,.85)}
 }
 .day-detail-close:hover{border-color:var(--pink);color:var(--pink)}
 .day-detail-empty{color:var(--grey);font-size:13px;margin:0}
-.day-detail .session-card .sc-badge.badge-amclub{border-color:var(--pink);color:var(--pink)}
 .day-detail .session-card .sc-badge.badge-talent{border-color:#fff;color:#fff}
 .day-detail .session-card .sc-badge.badge-idp{border-color:var(--pink-deep);color:var(--pink-deep)}
 .day-detail .session-card .sc-badge.badge-holiday{border-color:var(--grey);color:var(--grey)}
@@ -1013,7 +1009,7 @@ main section[id]{scroll-margin-top:16px}
 .banner-bvb .b-title{margin-bottom:12px}
 .banner-bvb .b-title em{display:block;font-style:normal;color:var(--bvb);font-size:clamp(21px,1.9vw,24px);letter-spacing:-.01em;line-height:1.02;margin-top:2px;white-space:nowrap}
 .banner-bvb .b-sub{color:rgba(255,255,255,.78)}
-.banner-bvb .b-flyer{width:212px;height:auto;margin:2px auto 12px;border-radius:6px;box-shadow:0 0 0 2px var(--bvb),0 8px 28px rgba(255,224,0,.35)}
+.banner-bvb .b-flyer{display:block;width:100%;height:auto;margin:2px 0 14px;border-radius:8px;box-shadow:0 0 0 2px var(--bvb),0 10px 30px rgba(255,224,0,.3)}
 .banner-bvb .b-cta{background:var(--bvb);color:#000;box-shadow:0 4px 18px rgba(255,224,0,.35)}
 .banner-xmas{background:linear-gradient(165deg,#0b2545 0%,#13315c 55%,#1d4e89 100%);border:1px solid rgba(190,225,255,.55)}
 .banner-xmas::before,.banner-xmas::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -1042,9 +1038,10 @@ main section[id]{scroll-margin-top:16px}
   color:#bfe0ff;
 }
 .xmas-kicker em{font-style:normal;font-weight:800;color:#fff}
-.xmas-ctas{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-self:stretch}
-.xmas-ctas .b-cta{margin-top:0;align-self:stretch;text-align:center}
-.xmas-ctas .b-cta.tweede{background:transparent;color:#fff;border:1px solid rgba(190,225,255,.6)}
+.b-ctas{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.b-ctas .b-cta{margin-top:0;align-self:stretch;text-align:center}
+.banner-xmas .b-cta.tweede{background:transparent;color:#fff;border:1px solid rgba(190,225,255,.6)}
+.banner-bvb .b-cta.tweede{background:transparent;color:var(--bvb);border:1px solid rgba(255,224,0,.6);box-shadow:none}
 a.summary-card{display:block;color:inherit;text-decoration:none}
 a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);background:rgba(243,140,170,.1);text-decoration:none}
 .sc-book{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
@@ -1063,7 +1060,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .banner-shop{background:#000;border:1px solid rgba(243,140,170,.55)}
 .banner-shop .shop-top{display:block;padding:2px 0 8px}
 .banner-shop .b-eyebrow{color:var(--pink);margin:0}
-.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}
 .shop-tile{aspect-ratio:1/1.02;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:9px}
 .shop-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
 .banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:2px 0 5px;color:#fff}
@@ -1077,7 +1074,8 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .banner-shop .b-cta{background:var(--pink);color:#000;margin-top:0}
 @media (max-width:980px){
   .banners{grid-template-columns:1fr}
-  .banner{min-height:0}
+  .shop-grid{grid-template-columns:repeat(3,1fr)}
+  .banner{min-height:0;width:100%;max-width:470px;margin-left:auto;margin-right:auto}
   
 }
 @media (max-width:980px){
@@ -1194,7 +1192,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
             <div class="row"><dt>Timing</dt><dd>AM / PM</dd></div>
             <div class="row"><dt>Locatie</dt><dd>Leest / Muizen</dd></div>
             <div class="row"><dt>#Spelers</dt><dd>N.A.</dd></div>
-            <div class="row"><dt>Veld</dt><dd>Kunstgras</dd></div>
+            <div class="row"><dt>Veld</dt><dd>Zaal / kunstgras</dd></div>
             <div class="row"><dt>Focus</dt><dd>Talent &amp; IDP</dd></div>
           </dl>
           <span class="sc-book">Boek via My Rise &rarr;</span>
