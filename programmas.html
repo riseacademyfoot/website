@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Programma's — 7AM Club, Talent Sessions & IDP | Rise Academy</title>
-<meta name="description" content="Ontdek de programma's van Rise Academy: 7AM Club ochtendsessies, Talent Sessions, Individual Development Plan (IDP) Sessions en de Holiday Series, met dagen, locaties en een filterbare kalender.">
+<title>Programma's — Talent Sessions, IDP & Winter Series | Rise Academy</title>
+<meta name="description" content="Ontdek de programma's van Rise Academy: Talent Sessions, Individual Development Plan (IDP) Sessions en de Winter Series, met dagen, locaties en een filterbare kalender.">
 <link rel="canonical" href="https://riseacademy.be/programmas.html">
 <meta property="og:title" content="Programma's — Rise Academy">
-<meta property="og:description" content="7AM Club, Talent Sessions, IDP Sessions en Holiday Series voor jonge voetballers.">
+<meta property="og:description" content="Talent Sessions, IDP Sessions en Winter Series voor jonge voetballers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riseacademy.be/programmas.html">
 <link rel="preload" href="assets/fonts/raleway.woff2" as="font" type="font/woff2" crossorigin>
@@ -400,6 +400,7 @@ td{color:rgba(255,255,255,.85)}
   font-weight:700;
 }
 .session-card .sc-time{flex:1;font-size:13px;color:rgba(255,255,255,.8)}
+.session-card .sc-loc{flex:none;font-size:12px;color:var(--grey);white-space:nowrap}
 .session-card .sc-badge{
   border:1px solid var(--pink);
   color:var(--pink);
@@ -996,6 +997,91 @@ main section[id]{scroll-margin-top:16px}
 @media (max-width:420px){
   .bvb-actions{flex-direction:column}
   .bvb-actions .btn{width:100%;text-align:center}
+}
+.banners-wrap{max-width:1180px;margin:0 auto 38px;padding:0 24px}
+.banners{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.banner{position:relative;display:flex;flex-direction:column;border-radius:14px;padding:16px 20px 18px;overflow:hidden;color:#fff;text-align:left;min-height:0;text-decoration:none}
+.banner:hover{text-decoration:none}
+.banner .b-eyebrow{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px}
+.banner .b-title{display:block;font-size:clamp(21px,2vw,27px);font-weight:800;line-height:1.1;margin:0 0 10px}
+.banner .b-sub{display:block;font-size:13px;line-height:1.55;margin:0 0 14px}
+.banner .b-cta{margin-top:auto;display:inline-block;align-self:flex-start;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 22px;border-radius:30px}
+.banner-bvb{background:linear-gradient(180deg,#1f1a00 0%,#0a0900 38%,#000 70%);border:2px solid var(--bvb);box-shadow:0 0 0 1px rgba(255,224,0,.25),0 0 34px rgba(255,224,0,.22)}
+.banner-bvb::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--bvb)}
+.banner-bvb .b-eyebrow{color:#000;background:var(--bvb);display:inline-block;align-self:flex-start;padding:4px 10px;border-radius:3px;font-weight:800;margin-top:6px}
+.banner-bvb .b-title{color:#fff;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;line-height:1.2}
+.banner-bvb .b-title{margin-bottom:12px}
+.banner-bvb .b-title em{display:block;font-style:normal;color:var(--bvb);font-size:clamp(21px,1.9vw,24px);letter-spacing:-.01em;line-height:1.02;margin-top:2px;white-space:nowrap}
+.banner-bvb .b-sub{color:rgba(255,255,255,.78)}
+.banner-bvb .b-flyer{width:212px;height:auto;margin:2px auto 12px;border-radius:6px;box-shadow:0 0 0 2px var(--bvb),0 8px 28px rgba(255,224,0,.35)}
+.banner-bvb .b-cta{background:var(--bvb);color:#000;box-shadow:0 4px 18px rgba(255,224,0,.35)}
+.banner-xmas{background:linear-gradient(165deg,#0b2545 0%,#13315c 55%,#1d4e89 100%);border:1px solid rgba(190,225,255,.55)}
+.banner-xmas::before,.banner-xmas::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(2.4px 2.4px at 12% 18%,#fff 98%,transparent),
+    radial-gradient(1.8px 1.8px at 78% 12%,#fff 98%,transparent),
+    radial-gradient(2.8px 2.8px at 44% 34%,#fff 98%,transparent),
+    radial-gradient(1.6px 1.6px at 90% 42%,#fff 98%,transparent),
+    radial-gradient(2.2px 2.2px at 22% 56%,#fff 98%,transparent),
+    radial-gradient(1.8px 1.8px at 64% 66%,#fff 98%,transparent),
+    radial-gradient(2.6px 2.6px at 8% 82%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 84% 88%,#fff 98%,transparent),
+    radial-gradient(1.6px 1.6px at 52% 92%,#fff 98%,transparent);opacity:.8}
+.banner-xmas::after{transform:translate(18px,22px) scale(.8);opacity:.45}
+.banner-xmas > *{position:relative;z-index:1}
+.banner-xmas .b-eyebrow{color:#bfe0ff}
+.banner-xmas .b-title{color:#fff}
+.banner-xmas .b-title em{display:block;font-style:normal;color:#ffd7e2}
+.banner-xmas .b-sub{color:rgba(235,245,255,.85)}
+.banner-xmas .b-cta{background:#fff;color:#0b2545}
+.banner-xmas .b-flyer{display:block;width:100%;height:auto;margin:2px 0 14px;border-radius:8px;box-shadow:0 0 0 1px rgba(190,225,255,.55),0 10px 30px rgba(0,0,0,.6)}
+.xmas-kicker{
+  display:block;text-align:center;margin:0 0 20px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:clamp(11px,1.4vw,14px);letter-spacing:.18em;text-transform:uppercase;
+  color:#bfe0ff;
+}
+.xmas-kicker em{font-style:normal;font-weight:800;color:#fff}
+.xmas-ctas{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-self:stretch}
+.xmas-ctas .b-cta{margin-top:0;align-self:stretch;text-align:center}
+.xmas-ctas .b-cta.tweede{background:transparent;color:#fff;border:1px solid rgba(190,225,255,.6)}
+a.summary-card{display:block;color:inherit;text-decoration:none}
+a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);background:rgba(243,140,170,.1);text-decoration:none}
+.sc-book{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink)}
+.packs{max-width:1180px;margin:34px auto 0;padding:0 24px}
+.packs h2{font-size:22px;margin:0 0 4px}
+.packs p.packs-lede{color:rgba(255,255,255,.7);font-size:14px;margin:0 0 16px}
+.packs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pack-col{border:1px solid var(--line);border-top:3px solid var(--pink);border-radius:10px;background:var(--panel);padding:18px}
+.pack-col h3{margin:0 0 4px;font-size:17px}
+.pack-col .pack-from{font-size:12.5px;color:rgba(255,255,255,.65);margin:0 0 12px}
+.pack-row{display:flex;gap:10px;flex-wrap:wrap}
+.pack{flex:1 1 90px;display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 6px;color:#fff;font-size:12px;line-height:1.3}
+.pack:hover{border-color:var(--pink);text-decoration:none;background:rgba(243,140,170,.12)}
+.pack b{display:block;font-size:18px;font-weight:800;color:var(--pink)}
+.packs-foot{margin:14px 0 0;font-size:12.5px;color:rgba(255,255,255,.6)}
+.banner-shop{background:#000;border:1px solid rgba(243,140,170,.55)}
+.banner-shop .shop-top{display:block;padding:2px 0 8px}
+.banner-shop .b-eyebrow{color:var(--pink);margin:0}
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.shop-tile{aspect-ratio:1/1.02;border:1px solid rgba(243,140,170,.75);border-radius:8px;background:#e9e9e9;display:flex;align-items:center;justify-content:center;padding:9px}
+.shop-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.banner-shop .b-title{font-size:clamp(23px,2.1vw,27px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;margin:2px 0 5px;color:#fff}
+.banner-shop .b-title em{display:inline;font-style:normal;color:var(--pink)}
+.shop-line{display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(255,255,255,.78);margin:0 0 12px}
+.shop-small{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin:-6px 0 12px}
+.shop-cta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.shop-from{display:flex;align-items:baseline;gap:6px;margin:0}
+.shop-from small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.shop-from b{font-size:26px;font-weight:800;color:var(--pink);line-height:1}
+.banner-shop .b-cta{background:var(--pink);color:#000;margin-top:0}
+@media (max-width:980px){
+  .banners{grid-template-columns:1fr}
+  .banner{min-height:0}
+  
+}
+@media (max-width:980px){
+  .packs-grid{grid-template-columns:1fr}
 }</style><!--/css-->
 <script type="application/ld+json">
 {
@@ -1057,27 +1143,15 @@ main section[id]{scroll-margin-top:16px}
   <section>
     <div class="wrap">
       <nav class="pill-nav" aria-label="Programma's op deze pagina">
-        <a href="#amclub">7AM Club</a>
         <a href="#talent">Talent Sessions</a>
         <a href="#idp">IDP Sessions</a>
         <a href="#game1ai">Game1.AI Testing</a>
-        <a href="#holidayseries">Holiday Series</a>
+        <a href="#winterseries">Winter Series</a>
         <a href="#kalender">Kalender</a>
       </nav>
 
       <div class="summary-grid">
-        <div class="summary-card">
-          <h3>7AM Club</h3>
-          <dl>
-            <div class="row"><dt>Dag</dt><dd>Woe</dd></div>
-            <div class="row"><dt>Timing</dt><dd>7:00–8:00</dd></div>
-            <div class="row"><dt>Locatie</dt><dd>Centrum Mechelen</dd></div>
-            <div class="row"><dt>#Spelers</dt><dd>6–12</dd></div>
-            <div class="row"><dt>Veld</dt><dd>Indoor</dd></div>
-            <div class="row"><dt>Focus</dt><dd>Techniek + activatie</dd></div>
-          </dl>
-        </div>
-        <div class="summary-card">
+        <a class="summary-card" href="my-rise.html?pakket=talent">
           <h3>Talent</h3>
           <dl>
             <div class="row"><dt>Dag</dt><dd>Woe</dd></div>
@@ -1087,8 +1161,9 @@ main section[id]{scroll-margin-top:16px}
             <div class="row"><dt>Veld</dt><dd>Kunstgras</dd></div>
             <div class="row"><dt>Focus</dt><dd>Curriculum topic</dd></div>
           </dl>
-        </div>
-        <div class="summary-card">
+          <span class="sc-book">Boek via My Rise &rarr;</span>
+        </a>
+        <a class="summary-card" href="my-rise.html?pakket=idp">
           <h3>IDP</h3>
           <dl>
             <div class="row"><dt>Dag</dt><dd>Zon</dd></div>
@@ -1098,8 +1173,9 @@ main section[id]{scroll-margin-top:16px}
             <div class="row"><dt>Veld</dt><dd>Kunstgras</dd></div>
             <div class="row"><dt>Focus</dt><dd>Individueel plan</dd></div>
           </dl>
-        </div>
-        <div class="summary-card">
+          <span class="sc-book">Boek via My Rise &rarr;</span>
+        </a>
+        <a class="summary-card" href="my-rise.html?pakket=game1ai">
           <h3>Game1.AI Testing</h3>
           <dl>
             <div class="row"><dt>Dag</dt><dd>Zon</dd></div>
@@ -1109,18 +1185,20 @@ main section[id]{scroll-margin-top:16px}
             <div class="row"><dt>Veld</dt><dd>Kunstgras</dd></div>
             <div class="row"><dt>Focus</dt><dd>AI-testing &amp; profiling</dd></div>
           </dl>
-        </div>
-        <div class="summary-card">
-          <h3>Holiday Series</h3>
+          <span class="sc-book">Boek via My Rise &rarr;</span>
+        </a>
+        <a class="summary-card" href="my-rise.html?pakket=holiday">
+          <h3>Winter Series</h3>
           <dl>
             <div class="row"><dt>Dag</dt><dd>Dagelijks*</dd></div>
             <div class="row"><dt>Timing</dt><dd>AM / PM</dd></div>
-            <div class="row"><dt>Locatie</dt><dd>KFC Muizen</dd></div>
+            <div class="row"><dt>Locatie</dt><dd>Leest / Muizen</dd></div>
             <div class="row"><dt>#Spelers</dt><dd>N.A.</dd></div>
             <div class="row"><dt>Veld</dt><dd>Kunstgras</dd></div>
             <div class="row"><dt>Focus</dt><dd>Talent &amp; IDP</dd></div>
           </dl>
-        </div>
+          <span class="sc-book">Boek via My Rise &rarr;</span>
+        </a>
 
         <p class="chips-note summary-grid-note" style="--note-col:1;--note-col-md:1">* tijdens schoolvakanties</p>
       </div>
@@ -1135,10 +1213,9 @@ main section[id]{scroll-margin-top:16px}
       <p>Alle sessies in één overzicht. Filter op programma om alleen te tonen wat voor jou relevant is.</p>
 
       <div class="calendar-filters">
-        <button type="button" class="cal-filter" data-type="amclub" data-active="true"><span class="cal-swatch" style="background:var(--pink)"></span>7AM Club</button>
         <button type="button" class="cal-filter" data-type="talent" data-active="true"><span class="cal-swatch" style="background:#fff"></span>Talent Sessions</button>
         <button type="button" class="cal-filter" data-type="idp" data-active="true"><span class="cal-swatch" style="background:var(--pink-deep)"></span>IDP Sessions</button>
-        <button type="button" class="cal-filter" data-type="holiday" data-active="true"><span class="cal-swatch" style="background:var(--grey)"></span>Holiday Series</button>
+        <button type="button" class="cal-filter" data-type="holiday" data-active="true"><span class="cal-swatch" style="background:var(--grey)"></span>Winter Series</button>
         <button type="button" class="cal-filter" data-type="game1ai" data-active="true"><span class="cal-swatch" style="background:var(--gold)"></span>Game1.AI Testing</button>
       </div>
 
@@ -1167,58 +1244,6 @@ main section[id]{scroll-margin-top:16px}
         </picture>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap program-block" id="amclub">
-      <h2>7AM Club — ochtendsessies</h2>
-      <p>Extra trainingen vóór school, van 7u tot 8u in het centrum van Mechelen. De Club is er voor spelers die graag extra trainen, de dag actief willen starten en met meer energie de klas in stappen.</p>
-      <p>In reeksen van 5 woensdagen werken we in een positieve en uitdagende trainingsomgeving aan techniek. De locatie in het centrum van Mechelen laat een vlotte overgang naar de omliggende scholen toe.</p>
-      <p>Deze sessies zijn ideaal voor vroege vogels die houden van voetbal, graag bijleren en hun dag met voetbal willen starten — met een actieve start die een positieve impact heeft op gemoed, aandacht en leervermogen.</p>
-
-      <div class="info-strip">
-        <div><span class="info-label">Dag</span><span class="info-value">Woensdag</span></div>
-        <div><span class="info-label">Locatie</span><span class="info-value">Sporthal Paardenstraatje — Paardenstraatje 8, 2800 Mechelen (Indoor)</span></div>
-        <div><span class="info-label">Timing</span><span class="info-value">7u–8u</span></div>
-      </div>
-
-      <h3>Wat</h3>
-      <p>Reeksen van 5 indoor voetbaltrainingen van 1 uur. Min. 6 – max. 12 spelers per coach. Ochtendsessies vóór school met focus op techniek en activatie.</p>
-      <h3>Doelgroep</h3>
-      <p><span class="profile-line">Voor alle voetballers die graag actief aan hun dag beginnen.</span><br>Geboortejaren 2013–2014–2015–2016 (jongens &amp; meisjes)</p>
-
-      <h3>Tarieven</h3>
-      <ul class="prices">
-          <li><span>Losse sessie</span><b>&euro;15</b></li>
-          <li><span>5 sessies</span><b>&euro;60</b></li>
-      </ul>
-      <p class="chips-note">Losse sessies kunnen bijgeboekt worden zodra er een pakket van minstens 5 sessies geboekt is. Aangekochte sessies blijven het hele seizoen 2026&ndash;2027 geldig. Het kledingpakket wordt automatisch toegevoegd aan je eerste Talent- of IDP-boeking, en daarna nooit meer. Inschrijven verloopt via <a href="my-rise.html">My Rise</a>.</p>
-
-      <h3>Praktisch</h3>
-      <p>Eigen voetbaloutfit en non-marking indoor schoenen. Bij een 7AM Club-boeking wordt geen kledingpakket aangerekend; extra kledij kan je wel bestellen via <a href="my-rise.html">My Rise</a>.</p>
-
-      <h3>Planning</h3>
-      <div class="date-chips-group">
-        <div class="date-chips-month"><span class="month-label">Reeks 1</span></div>
-        <div class="date-chips">
-          <span class="date-chip">23/9</span><span class="date-chip">30/9</span><span class="date-chip">7/10</span><span class="date-chip">14/10</span><span class="date-chip">21/10</span>
-        </div>
-        <div class="date-chips-month"><span class="month-label">Reeks 2</span></div>
-        <div class="date-chips">
-          <span class="date-chip">18/11</span><span class="date-chip">25/11</span><span class="date-chip">2/12</span><span class="date-chip">9/12</span><span class="date-chip">16/12</span>
-        </div>
-      </div>
-
-      <h3>7AM, een gek idee?</h3>
-      <p>Ochtendtrainingen voor school, wat levert het op?</p>
-      <ul class="plain">
-        <li>Sterke start van de schooldag: rustiger en sneller gefocust.</li>
-        <li>Meer leerbereidheid: aandacht, snellere verwerking en beter doorwerken.</li>
-        <li>Minder stress en meer emotioneel welzijn.</li>
-        <li>Sterkere zelfsturing, meer doorzettingsvermogen en betere samenwerking.</li>
-      </ul>
-      <p><a href="my-rise.html" class="btn">Registreer via My Rise</a></p>
     </div>
   </section>
 
@@ -1344,13 +1369,13 @@ main section[id]{scroll-margin-top:16px}
   </section>
 
   <section>
-    <div class="wrap program-block" id="holidayseries">
-      <h2>Holiday Series</h2>
-      <p>De Holiday Series brengt meer van hetzelfde, maar dan geconcentreerd: een combinatie van Talent Sessions en IDP Sessions tijdens de schoolvakanties. Geen kamp, maar een flexibele manier om extra te trainen.</p>
+    <div class="wrap program-block" id="winterseries">
+      <h2>Winter Series</h2>
+      <p>De Winter Series brengt meer van hetzelfde, maar dan geconcentreerd: een combinatie van Talent Sessions en IDP Sessions tijdens de schoolvakanties. Geen kamp, maar een flexibele manier om extra te trainen.</p>
       <p>Je schrijft je in per sessie. Registreren voor een hele week kan, maar is niet noodzakelijk.</p>
 
             <h3>Tarieven</h3>
-      <p>De Holiday Series bestaat uit Talent- en IDP-sessies, en volgt dus die tarieven: <a href="#talent">Talent Sessions</a> vanaf &euro;25 per sessie, <a href="#idp">IDP Sessions</a> vanaf &euro;35 per sessie. Je schrijft je in per sessie.</p>
+      <p>De Winter Series bestaat uit Talent- en IDP-sessies, en volgt dus die tarieven: <a href="#talent">Talent Sessions</a> vanaf &euro;25 per sessie, <a href="#idp">IDP Sessions</a> vanaf &euro;35 per sessie. Je schrijft je in per sessie.</p>
 
       <h3>Herfstvakantie</h3>
       <p class="chips-note">KFC Muizen — Lotelingstraat 5/Z, 2812 Mechelen (Kunstgras)</p>
@@ -1363,12 +1388,13 @@ main section[id]{scroll-margin-top:16px}
       </div>
 
       <h3>Kerstvakantie</h3>
-      <p class="chips-note">KFC Muizen — Lotelingstraat 5/Z, 2812 Mechelen (Kunstgras)</p>
+      <p class="chips-note">Vier van de vijf sessies gaan binnen door in <strong>Sporthal Kouter, Leest</strong>. Enkel de Talent-sessie van maandag 21 december is buiten, op het kunstgras van <strong>KFC Muizen</strong> &mdash; Lotelingstraat 5/Z, 2812 Mechelen.</p>
       <div class="session-cards">
-        <div class="session-card"><div class="sc-date"><span class="sc-day">Maandag</span>21/12</div><div class="sc-time">11u–12u</div><div class="sc-badge">IDP</div></div>
-        <div class="session-card"><div class="sc-date"><span class="sc-day">Maandag</span>21/12</div><div class="sc-time">13u30–15u</div><div class="sc-badge">Talent</div></div>
-        <div class="session-card"><div class="sc-date"><span class="sc-day">Dinsdag</span>22/12</div><div class="sc-time">11u–12u</div><div class="sc-badge">IDP</div></div>
-        <div class="session-card"><div class="sc-date"><span class="sc-day">Dinsdag</span>22/12</div><div class="sc-time">13u30–15u</div><div class="sc-badge">Talent</div></div>
+        <div class="session-card"><div class="sc-date"><span class="sc-day">Maandag</span>21/12</div><div class="sc-time">11u–12u</div><div class="sc-badge">IDP</div><div class="sc-loc">Leest &middot; binnen</div></div>
+        <div class="session-card"><div class="sc-date"><span class="sc-day">Maandag</span>21/12</div><div class="sc-time">13u30–15u</div><div class="sc-badge">Talent</div><div class="sc-loc">Muizen &middot; buiten</div></div>
+        <div class="session-card"><div class="sc-date"><span class="sc-day">Dinsdag</span>22/12</div><div class="sc-time">11u–12u</div><div class="sc-badge">IDP</div><div class="sc-loc">Leest &middot; binnen</div></div>
+        <div class="session-card"><div class="sc-date"><span class="sc-day">Dinsdag</span>22/12</div><div class="sc-time">13u30–15u</div><div class="sc-badge">Talent</div><div class="sc-loc">Leest &middot; binnen</div></div>
+        <div class="session-card"><div class="sc-date"><span class="sc-day">Zondag</span>27/12</div><div class="sc-time">11u–12u</div><div class="sc-badge">IDP</div><div class="sc-loc">Leest &middot; binnen</div></div>
       </div>
       <p><a href="my-rise.html" class="btn">Registreer via My Rise</a></p>
     </div>
@@ -1430,31 +1456,19 @@ main section[id]{scroll-margin-top:16px}
 <script>
 (function(){
   var TYPE_INFO = {
-    amclub:  {label:'7AM Club',        badge:'badge-amclub'},
     talent:  {label:'Talent Sessions', badge:'badge-talent'},
     idp:     {label:'IDP Sessions',    badge:'badge-idp'},
-    holiday: {label:'Holiday Series',  badge:'badge-holiday'},
+    holiday: {label:'Winter Series',  badge:'badge-holiday'},
     game1ai: {label:'Game1.AI Testing', badge:'badge-game1ai'}
   };
 
-  var LOC_AMCLUB = 'Sporthal Paardenstraatje, Mechelen';
   var LOC_TALENT = 'KFC Muizen';
   var LOC_IDP    = 'VC Leest';
   var LOC_HOLIDAY = 'KFC Muizen';
+  var LOC_KOUTER  = 'Sporthal Kouter, Leest';
   var LOC_GAME1AI = 'VC Leest';
 
   var SESSIONS = [
-    // 7AM Club
-    {date:'2026-09-23',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-09-30',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-10-07',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-10-14',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-10-21',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-11-18',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-11-25',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-12-02',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-12-09',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
-    {date:'2026-12-16',type:'amclub',time:'7u–8u',loc:LOC_AMCLUB},
     // Talent Sessions (regular)
     {date:'2026-09-16',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
     {date:'2026-09-23',type:'talent',time:'15:00–17:30',loc:LOC_TALENT},
@@ -1473,16 +1487,17 @@ main section[id]{scroll-margin-top:16px}
     {date:'2026-11-15',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
     {date:'2026-11-22',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
     {date:'2026-12-06',type:'idp',time:'14:00–15:00',loc:LOC_IDP},
-    // Holiday Series
+    // Winter Series
     {date:'2026-11-02',type:'holiday',time:'10u–11u',loc:LOC_HOLIDAY,note:'IDP'},
     {date:'2026-11-03',type:'holiday',time:'10u–11u30',loc:LOC_HOLIDAY,note:'Talent'},
     {date:'2026-11-04',type:'holiday',time:'10u–11u',loc:LOC_HOLIDAY,note:'IDP'},
     {date:'2026-11-05',type:'holiday',time:'10u–11u30',loc:LOC_HOLIDAY,note:'Talent'},
     {date:'2026-11-06',type:'holiday',time:'10u–11u',loc:LOC_HOLIDAY,note:'IDP'},
-    {date:'2026-12-21',type:'holiday',time:'11u–12u',loc:LOC_HOLIDAY,note:'IDP'},
-    {date:'2026-12-21',type:'holiday',time:'13u30–15u',loc:LOC_HOLIDAY,note:'Talent'},
-    {date:'2026-12-22',type:'holiday',time:'11u–12u',loc:LOC_HOLIDAY,note:'IDP'},
-    {date:'2026-12-22',type:'holiday',time:'13u30–15u',loc:LOC_HOLIDAY,note:'Talent'},
+    {date:'2026-12-21',type:'holiday',time:'11u–12u',loc:LOC_KOUTER,note:'IDP'},
+    {date:'2026-12-21',type:'holiday',time:'13u30–15u',loc:LOC_TALENT,note:'Talent'},
+    {date:'2026-12-22',type:'holiday',time:'11u–12u',loc:LOC_KOUTER,note:'IDP'},
+    {date:'2026-12-22',type:'holiday',time:'13u30–15u',loc:LOC_KOUTER,note:'Talent'},
+    {date:'2026-12-27',type:'holiday',time:'11u–12u',loc:LOC_KOUTER,note:'IDP'},
     // Game1.AI Testing
     {date:'2026-09-27',type:'game1ai',time:'13:00–15:00',loc:LOC_GAME1AI}
   ];
