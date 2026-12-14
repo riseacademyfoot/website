@@ -895,20 +895,21 @@ main section[id]{scroll-margin-top:16px}
 }
 .banners-wrap{max-width:1180px;margin:0 auto 38px;padding:0 24px}
 .banners{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-.banner{position:relative;display:flex;flex-direction:column;border-radius:14px;padding:16px 20px 18px;overflow:hidden;color:#fff;text-align:left;min-height:0;text-decoration:none}
+.banner{container-type:inline-size;position:relative;display:flex;flex-direction:column;border-radius:14px;padding:16px 20px 18px;overflow:hidden;color:#fff;text-align:left;min-height:0;text-decoration:none}
 .banner:hover{text-decoration:none}
 .banner .b-eyebrow{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px}
 .banner .b-title{display:block;font-size:clamp(21px,2vw,27px);font-weight:800;line-height:1.1;margin:0 0 10px}
 .banner .b-sub{display:block;font-size:13px;line-height:1.55;margin:0 0 14px}
-.banner .b-cta{margin-top:auto;display:inline-block;align-self:flex-start;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 22px;border-radius:30px}
-.banner-bvb{background:linear-gradient(180deg,#1f1a00 0%,#0a0900 38%,#000 70%);border:2px solid var(--bvb);box-shadow:0 0 0 1px rgba(255,224,0,.25),0 0 34px rgba(255,224,0,.22)}
+.banner .b-flyer{display:block;width:100%;height:auto;aspect-ratio:1080/1528;object-fit:cover;object-position:center;margin:2px 0 14px;border-radius:8px}
+.banner .b-cta{margin-top:auto;display:inline-block;align-self:flex-start;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;line-height:1.4;padding:12px 22px;border:1px solid transparent;border-radius:30px}
+.banner-bvb{padding:15px 19px 17px;background:linear-gradient(180deg,#1f1a00 0%,#0a0900 38%,#000 70%);border:2px solid var(--bvb);box-shadow:0 0 0 1px rgba(255,224,0,.25),0 0 34px rgba(255,224,0,.22)}
 .banner-bvb::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:var(--bvb)}
-.banner-bvb .b-eyebrow{color:#000;background:var(--bvb);display:inline-block;align-self:flex-start;padding:4px 10px;border-radius:3px;font-weight:800;margin-top:6px}
+.banner-bvb .b-eyebrow{color:var(--bvb);font-weight:800}
 .banner-bvb .b-title{color:#fff;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px;line-height:1.2}
 .banner-bvb .b-title{margin-bottom:12px}
 .banner-bvb .b-title em{display:block;font-style:normal;color:var(--bvb);font-size:clamp(21px,1.9vw,24px);letter-spacing:-.01em;line-height:1.02;margin-top:2px;white-space:nowrap}
 .banner-bvb .b-sub{color:rgba(255,255,255,.78)}
-.banner-bvb .b-flyer{display:block;width:100%;height:auto;margin:2px 0 14px;border-radius:8px;box-shadow:0 0 0 2px var(--bvb),0 10px 30px rgba(255,224,0,.3)}
+.banner-bvb .b-flyer{box-shadow:0 0 0 2px var(--bvb),0 10px 30px rgba(255,224,0,.3)}
 .banner-bvb .b-cta{background:var(--bvb);color:#000;box-shadow:0 4px 18px rgba(255,224,0,.35)}
 .banner-xmas{background:linear-gradient(165deg,#0b2545 0%,#13315c 55%,#1d4e89 100%);border:1px solid rgba(190,225,255,.55)}
 .banner-xmas::before,.banner-xmas::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -929,7 +930,7 @@ main section[id]{scroll-margin-top:16px}
 .banner-xmas .b-title em{display:block;font-style:normal;color:#ffd7e2}
 .banner-xmas .b-sub{color:rgba(235,245,255,.85)}
 .banner-xmas .b-cta{background:#fff;color:#0b2545}
-.banner-xmas .b-flyer{display:block;width:100%;height:auto;margin:2px 0 14px;border-radius:8px;box-shadow:0 0 0 1px rgba(190,225,255,.55),0 10px 30px rgba(0,0,0,.6)}
+.banner-xmas .b-flyer{box-shadow:0 0 0 1px rgba(190,225,255,.55),0 10px 30px rgba(0,0,0,.6)}
 .xmas-kicker{
   display:block;text-align:center;margin:0 0 20px;
   font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -938,7 +939,10 @@ main section[id]{scroll-margin-top:16px}
 }
 .xmas-kicker em{font-style:normal;font-weight:800;color:#fff}
 .b-ctas{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-self:stretch}
-.b-ctas .b-cta{margin-top:0;flex:1 1 120px;text-align:center;white-space:nowrap}
+.b-ctas .b-cta{margin-top:0;flex:1 1 0;text-align:center;white-space:nowrap}
+@container (max-width:330px){
+  .banner .b-cta{font-size:10.5px;letter-spacing:.03em;padding:12px 8px}
+}
 .banner-xmas .b-cta.tweede{background:transparent;color:#fff;border:1px solid rgba(190,225,255,.6)}
 .banner-bvb .b-cta.tweede{background:transparent;color:var(--bvb);border:1px solid rgba(255,224,0,.6);box-shadow:none}
 a.summary-card{display:block;color:inherit;text-decoration:none}
@@ -958,7 +962,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .packs-foot{margin:14px 0 0;font-size:12.5px;color:rgba(255,255,255,.6)}
 .banner-shop{background:#000;border:1px solid rgba(243,140,170,.55)}
 .banner-shop .b-eyebrow{color:var(--pink)}
-.banner-shop .b-flyer{display:block;width:100%;height:auto;margin:2px 0 14px;border-radius:8px;box-shadow:0 0 0 1px rgba(243,140,170,.45),0 10px 30px rgba(0,0,0,.6)}
+.banner-shop .b-flyer{box-shadow:0 0 0 1px rgba(243,140,170,.45),0 10px 30px rgba(0,0,0,.6)}
 .banner-shop .b-cta{background:var(--pink);color:#000;margin-top:0}
 @media (max-width:980px){
   .banners{grid-template-columns:1fr}
