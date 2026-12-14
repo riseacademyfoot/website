@@ -1126,7 +1126,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 
           <div id="bPlayer" hidden>
             <p class="book-ok" id="bVerified"></p>
-            <p class="shop-note" style="margin:0 0 14px">Vul de gegevens van het kind in dat komt trainen.</p>
+            <p class="shop-note" style="margin:0 0 14px">Vul de gegevens van het kind in dat komt trainen. Gebruik hetzelfde e-mailadres en dezelfde schrijfwijze als bij de registratie, zodat we eventuele credits terugvinden.</p>
             <div class="two">
               <div class="field"><label for="nFirst">Voornaam speler</label><input type="text" id="nFirst" autocomplete="off"></div>
               <div class="field"><label for="nLast">Achternaam speler</label><input type="text" id="nLast" autocomplete="off"></div>
@@ -1327,7 +1327,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
           btn.textContent='Bevestig en boek ('+eur(r.extraTotal)+')';
           return null;
         }
-        return finish({orderIds:[],bookedSessions:r.bookedSessions});
+        return finish({orderIds:[],bookedSessions:r.bookedSessions,usedCredits:true});
       });
     }).catch(function(e){
       err.textContent=friendly(e)+(e&&e.message==='timeout'?' Controleer je mailbox voor je opnieuw boekt: de boeking kan al gelukt zijn.':'');
@@ -1346,7 +1346,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
       h+='</div>';
       if(sum&&sum.total>0){
         h+='<div class="shop-box shop-pay"><strong>Betaal nu via overschrijving</strong><br>Bedrag: <code>'+eur(sum.total)+'</code><br>Rekeningnummer: <code>'+esc(sum.iban)+'</code><br>Mededeling: <code>'+esc(sum.reference)+'</code></div>';
-      }else if(sum){h+='<p>Er is niets te betalen.</p>'}
+      }else if(res&&res.usedCredits){h+='<div class="shop-box"><strong>Geboekt met je bestaande credits.</strong><br>Je hoeft niets te betalen. Er is niets afgerekend: de credits van deze speler werden gebruikt.</div>'}else if(sum){h+='<p>Er is niets te betalen.</p>'}
       h+='<p class="shop-note">Je kan je sessies verder bekijken of annuleren in <a href="my-rise.html">My Rise</a> met hetzelfde e-mailadres.</p>';
       h+='<p><a class="btn" href="programmas.html">Terug naar programma\'s</a></p>';
       $('bDoneBody').innerHTML=h;$('bDone').hidden=false;$('bDone').scrollIntoView({behavior:'smooth'});
