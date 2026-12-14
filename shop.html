@@ -1009,7 +1009,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .shop-choice label.on{border-color:var(--pink);background:rgba(243,140,170,.08)}
 .shop-box{border:1px solid var(--pink);background:rgba(243,140,170,.07);border-radius:10px;padding:14px 16px;margin:0 0 16px;font-size:15px;line-height:1.6}
 .shop-error{color:#ff8a8a;font-size:14px;margin:10px 0;min-height:1em}
-.shop-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin:0 0 16px;text-transform:none;letter-spacing:0;font-weight:400;color:#ddd}
+.shop-form label.shop-check,.shop-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin:0 0 16px;text-transform:none;letter-spacing:0;font-weight:400;color:#ddd}
 .shop-check input{margin-top:3px}
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .shop-pay{font-size:16px;line-height:1.9}
@@ -1021,7 +1021,27 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
   .shop-form .two,.shop-form .three,.shop-choice{grid-template-columns:1fr}
   .shop-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#111;border-top:1px solid var(--pink);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
   .shop-bar .btn{padding:10px 20px}
-}</style><!--/css-->
+}
+[hidden]{display:none!important}
+.sess-list{display:grid;gap:10px;margin:0 0 6px}
+.sess{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;background:#0d0d0d;flex-wrap:wrap}
+.sess.on{border-color:var(--pink);background:rgba(243,140,170,.08)}
+.sess.full{opacity:.45;cursor:not-allowed}
+.sess input{width:20px;height:20px;accent-color:var(--pink);flex:none}
+.sess .sd{min-width:130px;font-weight:800}
+.sess .sd small{display:block;font-weight:400;color:var(--grey);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.sess .st{color:#ddd;min-width:110px}
+.sess .sl{color:var(--grey);font-size:14px;flex:1;min-width:140px}
+.sess .sp{margin-left:auto;text-align:right;font-weight:800;color:var(--pink);white-space:nowrap}
+.sess .sp small{display:block;font-weight:400;color:var(--grey);font-size:12px}
+.sess .sbadge{border:1px solid var(--grey);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ddd}
+.book-step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 22px}
+.book-step h2{margin-top:0}
+.book-step h2 span{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--pink);color:#000;font-size:15px;margin-right:10px;vertical-align:middle}
+.book-ok{color:#9ad49a;font-size:14px}
+@media (max-width:560px){.sess .sp{margin-left:0;text-align:left}}
+.pack-col.pack-wide{grid-column:1/-1}
+.pack-col.pack-wide .pack-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}</style><!--/css-->
 
 <script type="application/ld+json">
 {
@@ -1287,11 +1307,11 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
   function totals(){
     var sub=0;cart.forEach(function(l){var it=item(l.itemId);if(it)sub+=it.price*l.quantity});
     sub=Math.round(sub*100)/100;
-    var pickup=currentMode()==='player'&&selectedPlayer();
+    var pickup=currentMode()==='player';
     var ship=0;
     if(!pickup&&sub>0){ship=(catalog.freeShippingFrom>0&&sub>=catalog.freeShippingFrom)?0:catalog.shippingFee}
     var credit=0;
-    if(pickup&&$('useCredit')&&$('useCredit').checked){credit=Math.min(selectedPlayer().riseCredit||0,sub)}
+    if(pickup&&$('useCredit')&&$('useCredit').checked){credit=Math.min(((selectedPlayer()||{}).riseCredit)||0,sub)}
     return {sub:sub,ship:ship,credit:credit,total:Math.round((sub-credit+ship)*100)/100,pickup:!!pickup};
   }
   function renderCart(){
@@ -1308,7 +1328,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
     });
     var t=totals();
     html+='<div class="cart-sum"><span>Artikelen</span><span>'+eur(t.sub)+'</span></div>';
-    if(t.pickup)html+='<div class="cart-sum"><span>Afhalen op training</span><span>gratis</span></div>';
+    if(t.pickup)html+='<div class="cart-sum"><span>Afhalen op training'+(token?'':' (na bevestiging e-mail)')+'</span><span>gratis</span></div>';
     else html+='<div class="cart-sum"><span>Verzending</span><span>'+(t.ship>0?eur(t.ship):'gratis')+'</span></div>';
     if(t.credit>0)html+='<div class="cart-sum"><span>Rise Credit</span><span>− '+eur(t.credit)+'</span></div>';
     html+='<div class="cart-sum total"><span>Totaal</span><span>'+eur(t.total)+'</span></div>';
@@ -1331,7 +1351,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
     if(!catalog||!cart.length)return;
     var t=totals();
     var h='<strong>Overzicht</strong><br>Artikelen: '+eur(t.sub)+'<br>';
-    if(t.pickup)h+='Levering: afhalen op training (gratis)<br>';else h+='Verzending: '+(t.ship>0?eur(t.ship):'gratis')+'<br>';
+    if(t.pickup)h+='Levering: afhalen op training (gratis)'+(token?'':' — bevestig hierboven je e-mailadres')+'<br>';else h+='Verzending: '+(t.ship>0?eur(t.ship):'gratis')+'<br>';
     if(t.credit>0)h+='Rise Credit: − '+eur(t.credit)+'<br>';
     h+='<strong>Te betalen: '+eur(t.total)+'</strong>';
     $('sumBox').innerHTML=h;

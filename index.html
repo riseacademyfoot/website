@@ -1010,7 +1010,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 .shop-choice label.on{border-color:var(--pink);background:rgba(243,140,170,.08)}
 .shop-box{border:1px solid var(--pink);background:rgba(243,140,170,.07);border-radius:10px;padding:14px 16px;margin:0 0 16px;font-size:15px;line-height:1.6}
 .shop-error{color:#ff8a8a;font-size:14px;margin:10px 0;min-height:1em}
-.shop-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin:0 0 16px;text-transform:none;letter-spacing:0;font-weight:400;color:#ddd}
+.shop-form label.shop-check,.shop-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;margin:0 0 16px;text-transform:none;letter-spacing:0;font-weight:400;color:#ddd}
 .shop-check input{margin-top:3px}
 .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .shop-pay{font-size:16px;line-height:1.9}
@@ -1022,7 +1022,27 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
   .shop-form .two,.shop-form .three,.shop-choice{grid-template-columns:1fr}
   .shop-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#111;border-top:1px solid var(--pink);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
   .shop-bar .btn{padding:10px 20px}
-}</style><!--/css-->
+}
+[hidden]{display:none!important}
+.sess-list{display:grid;gap:10px;margin:0 0 6px}
+.sess{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;cursor:pointer;background:#0d0d0d;flex-wrap:wrap}
+.sess.on{border-color:var(--pink);background:rgba(243,140,170,.08)}
+.sess.full{opacity:.45;cursor:not-allowed}
+.sess input{width:20px;height:20px;accent-color:var(--pink);flex:none}
+.sess .sd{min-width:130px;font-weight:800}
+.sess .sd small{display:block;font-weight:400;color:var(--grey);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.sess .st{color:#ddd;min-width:110px}
+.sess .sl{color:var(--grey);font-size:14px;flex:1;min-width:140px}
+.sess .sp{margin-left:auto;text-align:right;font-weight:800;color:var(--pink);white-space:nowrap}
+.sess .sp small{display:block;font-weight:400;color:var(--grey);font-size:12px}
+.sess .sbadge{border:1px solid var(--grey);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ddd}
+.book-step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:0 0 22px}
+.book-step h2{margin-top:0}
+.book-step h2 span{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--pink);color:#000;font-size:15px;margin-right:10px;vertical-align:middle}
+.book-ok{color:#9ad49a;font-size:14px}
+@media (max-width:560px){.sess .sp{margin-left:0;text-align:left}}
+.pack-col.pack-wide{grid-column:1/-1}
+.pack-col.pack-wide .pack-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}</style><!--/css-->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1132,7 +1152,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
             <img class="b-flyer" src="assets/images/winter-flyer-660.jpg" srcset="assets/images/winter-flyer-360.jpg 360w, assets/images/winter-flyer-660.jpg 660w, assets/images/winter-flyer-1080.jpg 1080w" sizes="(max-width:980px) min(100vw - 138px, 430px), 325px" width="1080" height="1480" decoding="async" alt="Flyer Winter Series, kerstvakantie 21, 22 en 27 december. Maandag 21 december 11:00 IDP in Sporthal Kouter te Leest (binnen) en 13:30 Talent bij KFC Muizen (buiten). Dinsdag 22 december 11:00 IDP en 13:30 Talent, beide binnen in Sporthal Kouter te Leest. Zondag 27 december 11:00 IDP binnen in Sporthal Kouter te Leest. Geboortejaren 2013 tot 2016, kleine groepen. Losse sessies en pakketten via My Rise.">
           </picture>
           <span class="b-ctas">
-            <a class="b-cta" href="my-rise.html?pakket=holiday">Registreer &rarr;</a>
+            <a class="b-cta" href="boek.html">Boek een sessie &rarr;</a>
             <a class="b-cta tweede" href="programmas.html#winterseries">Alle details</a>
           </span>
         </div>
@@ -1168,7 +1188,7 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
 
   <section class="packs" aria-labelledby="packsTitle">
     <h2 id="packsTitle">Kies je pakket</h2>
-    <p class="packs-lede">Klik een pakket en je gaat door naar My Rise om te registreren. Losse sessies kan je bijboeken zodra je een pakket van minstens 5 sessies hebt.</p>
+    <p class="packs-lede">Klik een pakket en je gaat door naar My Rise om te registreren. Tijdens de Winter Series boek je ook één losse sessie, zonder pakket. Losse sessies kan je bijboeken zodra je een pakket van minstens 5 sessies hebt.</p>
     <div class="packs-grid">
       <div class="pack-col">
         <h3>Talent Sessions</h3>
@@ -1186,6 +1206,17 @@ a.summary-card:hover,a.summary-card:focus-visible{border-color:var(--pink);backg
           <a class="pack" href="my-rise.html?pakket=idp-5"><b>5</b>sessies &mdash; &euro;160</a>
           <a class="pack" href="my-rise.html?pakket=idp-10"><b>10</b>sessies &mdash; &euro;300</a>
           <a class="pack" href="my-rise.html?pakket=idp-20"><b>20</b>sessies &mdash; &euro;540</a>
+        </div>
+      </div>
+      <div class="pack-col pack-wide">
+        <h3>Winter Series &middot; losse sessie</h3>
+        <p class="pack-from">Kerstvakantie &middot; geen pakket en geen minimum &middot; Talent &euro;25 &middot; IDP &euro;35</p>
+        <div class="pack-row">
+          <a class="pack" href="boek.html?datum=2026-12-21&amp;type=IDP"><b>ma 21/12</b>IDP 11u &mdash; &euro;35</a>
+          <a class="pack" href="boek.html?datum=2026-12-21&amp;type=Talent"><b>ma 21/12</b>Talent 13u30 &mdash; &euro;25</a>
+          <a class="pack" href="boek.html?datum=2026-12-22&amp;type=IDP"><b>di 22/12</b>IDP 11u &mdash; &euro;35</a>
+          <a class="pack" href="boek.html?datum=2026-12-22&amp;type=Talent"><b>di 22/12</b>Talent 13u30 &mdash; &euro;25</a>
+          <a class="pack" href="boek.html?datum=2026-12-27&amp;type=IDP"><b>zo 27/12</b>IDP 11u &mdash; &euro;35</a>
         </div>
       </div>
     </div>
